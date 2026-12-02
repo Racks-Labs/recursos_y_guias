@@ -1479,6 +1479,47 @@
     }
   };
 
+  /* --- Instagram: tu cuenta, cinco agentes y una llave oficial ----------
+     A la izquierda, el móvil con tu rejilla de publicaciones. A la derecha,
+     los cinco agentes. Entre los dos, un solo cable con un candado cerrado:
+     entran por la puerta de Meta, no por tu contraseña. */
+  GRAFICOS.instagram = function (c, X, Y, S, U) {
+    var px = X + S * 0.04, py = Y + S * 0.08, pw = S * 0.36, ph = S * 0.84;
+    trazo(c, U, 0.13);
+    caja(c, px, py, pw, ph);
+    c.beginPath(); c.moveTo(px, py + ph * 0.09); c.lineTo(px + pw, py + ph * 0.09); c.stroke();
+    c.fillStyle = ACENTO; c.beginPath(); c.arc(px + pw * 0.20, py + ph * 0.17, S * 0.032, 0, Math.PI * 2); c.fill();
+    c.fillRect(px + pw * 0.36, py + ph * 0.15, pw * 0.46, ph * 0.022);
+    /* la rejilla: tres columnas, cuatro filas; las que más han funcionado, llenas */
+    var gx = px + pw * 0.08, gy = py + ph * 0.27, gw = pw * 0.84, cel = gw / 3, gap = S * 0.008;
+    var llenas = { 1: 1, 3: 1, 8: 1 };
+    for (var i = 0; i < 12; i++) {
+      var cx = gx + (i % 3) * cel, cy = gy + Math.floor(i / 3) * cel;
+      if (llenas[i]) caja(c, cx + gap, cy + gap, cel - gap * 2, cel - gap * 2, ACENTO);
+      else { c.fillStyle = conAlfa(ACENTO, 0.22); c.fillRect(cx + gap, cy + gap, cel - gap * 2, cel - gap * 2); }
+    }
+    /* los cinco agentes */
+    var ax = X + S * 0.80, aw = S * 0.17, ah = S * 0.12, paso = S * 0.17, ay0 = Y + S * 0.08;
+    var hubx = X + S * 0.66, huby = Y + S * 0.50;
+    for (var k = 0; k < 5; k++) {
+      var ay = ay0 + k * paso;
+      trazo(c, U, 0.11);
+      c.beginPath(); c.moveTo(hubx, huby); c.lineTo(ax, ay + ah / 2); c.stroke();
+      if (k === 4) caja(c, ax, ay, aw, ah, ACENTO);
+      else { trazo(c, U, 0.13); caja(c, ax, ay, aw, ah); c.fillStyle = ACENTO; c.fillRect(ax + aw * 0.18, ay + ah * 0.40, aw * 0.50, ah * 0.20); }
+    }
+    /* el cable del móvil al reparto, con el candado en medio */
+    trazo(c, U, 0.13);
+    c.beginPath(); c.moveTo(px + pw, huby); c.lineTo(hubx, huby); c.stroke();
+    c.fillStyle = ACENTO; c.beginPath(); c.arc(hubx, huby, S * 0.022, 0, Math.PI * 2); c.fill();
+    var lx = X + S * 0.53, lw = S * 0.11, lh = S * 0.09, ly = huby - lh * 0.30;
+    trazo(c, U, 0.13);
+    c.beginPath(); c.arc(lx, ly, lw * 0.32, Math.PI, 0); c.stroke();
+    c.fillStyle = T.fondo; c.fillRect(lx - lw / 2, ly, lw, lh);
+    caja(c, lx - lw / 2, ly, lw, lh, ACENTO);
+    c.fillStyle = T.fondo; c.fillRect(lx - lw * 0.06, ly + lh * 0.30, lw * 0.12, lh * 0.40);
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

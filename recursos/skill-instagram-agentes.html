@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cinco agentes que te llevan el Instagram · Recursos Racks Academy</title>
+<meta name="description" content="Skill gratuita con cinco agentes que llevan tu Instagram por la API oficial de Meta: textos con gancho, comentarios, perfil, plan semanal y reels virales del nicho convertidos en guiones. Con la guía completa para conectar Claude, Hermes u OpenClaw sin dar tu contraseña.">
+<meta property="og:title" content="Cinco agentes que te llevan el Instagram">
+<meta property="og:description" content="La skill y la configuración oficial con Meta, paso a paso, para que tu agente lleve tu Instagram sin herramientas piratas.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="skill-instagram-agentes">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Cinco agentes para tu Instagram</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Skill · Instagram · API oficial de Meta</p>
+  <h1>Tu Instagram, llevado<br>por <em>cinco agentes</em>.</h1>
+  <p class="standfirst">Una skill con cinco agentes que escriben tus textos, contestan tus comentarios, revisan tu perfil, te planifican la semana y convierten los reels que mejor funcionan en tu nicho en guiones nuevos. Y la guía para conectarla a tu cuenta por la API oficial de Meta: sin dar tu contraseña y sin herramientas que te puedan banear. Verificado contra la documentación de Meta en diciembre de 2026.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#que-hace">Qué hace cada agente (y qué no)</a></li>
+      <li><a href="#baneo">Por qué así no te banean</a></li>
+      <li><a href="#antes">Antes de empezar</a> · 15 minutos</li>
+      <li><a href="#meta">La conexión oficial con Meta</a> · pasos 1–6</li>
+      <li><a href="#guardar">Guardar el token y probar</a> · pasos 7–8</li>
+      <li><a href="#instalar">Instalar la skill en tu agente</a></li>
+      <li><a href="#usar">Usar los cinco agentes</a></li>
+      <li><a href="#referentes">Extra: que lea a tus referentes solo</a> · pasos 9–12</li>
+      <li><a href="#renovar">Los 60 días del token</a></li>
+      <li><a href="#negocios">Montárselo a un negocio</a></li>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="launch">
+  <p class="launch-label">Instagram · cinco agentes</p>
+  <p>Llevas una cuenta profesional de Instagram sólo a través de la API oficial de Meta. Nada sale publicado sin un «sí» explícito.</p>
+  <p class="launch-label">Descarga</p>
+  <div class="chips">
+    <a class="btn btn--primary" href="skills/instagram-agentes.zip" download="instagram-agentes.zip">Descargar skill (.zip)</a>
+    <a class="btn" href="skills/instagram-agentes/SKILL.md" download="SKILL.md">Solo el SKILL.md</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     1 · QUÉ HACE
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="que-hace">
+  <p class="phase">Punto de partida</p>
+  <h2>Qué hace cada agente (y qué no)</h2>
+  <hr class="rule">
+
+  <p>La skill es un solo archivo que le enseña a tu agente cinco trabajos distintos sobre tu cuenta. Todos leen tus datos reales por la API: tus publicaciones, su alcance, tus comentarios y tu público. Ninguno se inventa una cifra.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Agente</th><th>Qué te da</th><th>Permiso de Meta que usa</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Textos</td><td>El texto de cada publicación con tres primeras líneas para elegir, CTA y hashtags, aprendiendo de lo que mejor te ha funcionado</td><td><code>instagram_business_basic</code>, <code>…_manage_insights</code></td></tr>
+        <tr><td>2 · Comentarios</td><td>Los comentarios sin responder, clasificados y con la respuesta escrita en tu voz; publica las que apruebes y oculta el spam</td><td><code>instagram_business_manage_comments</code></td></tr>
+        <tr><td>3 · Perfil</td><td>Cinco cambios concretos en nombre, bio, enlace y fijados, ordenados por impacto y con el texto ya escrito</td><td><code>instagram_business_basic</code>, <code>…_manage_insights</code></td></tr>
+        <tr><td>4 · Plan semanal</td><td>Qué publicar, qué día, a qué hora y para quién, sacado de tu histórico y de la demografía de tus seguidores</td><td><code>instagram_business_manage_insights</code>, <code>…_content_publish</code></td></tr>
+        <tr><td>5 · Reels virales</td><td>Los reels que más visualizaciones sacan en las cuentas de referencia de tu nicho, por qué han funcionado y un guion nuevo con tu forma de hablar</td><td>Los anteriores y, para leer a otras cuentas solo, <code>instagram_manage_insights</code> por Facebook (ver <a href="#referentes">el extra</a>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caution">
+    <span class="caution-title">Lo que la API oficial no deja hacer, y por eso la skill tampoco</span>
+    <p>Seguir cuentas, dar «me gusta», mandar mensajes en frío, cambiar tu bio o leer el audio de reels ajenos. Para el agente 5 eso significa que <strong>la transcripción de los reels de referencia se la das tú</strong> (la copias de los subtítulos): él encuentra cuáles han funcionado y te los analiza, pero no puede «escucharlos». Cualquier herramienta que te prometa todo eso sin pasar por ti está usando vías no oficiales.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     2 · BANEO
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="baneo">
+  <p class="phase">Lo que te preocupa</p>
+  <h2>Por qué así no te banean</h2>
+  <hr class="rule">
+
+  <p>A las cuentas no las banea «usar IA». Las banea que algo que no es Instagram entre en tu cuenta haciéndose pasar por ti: apps que te piden la contraseña, extensiones que dan «me gusta» y siguen en bucle, bots de mensajes masivos, <em>scrapers</em>. Eso incumple las condiciones de Instagram y su sistema lo detecta.</p>
+
+  <p>Aquí no pasa nada de eso:</p>
+
+  <ul class="lead-list">
+    <li><strong>Es la puerta que Meta ha construido para esto.</strong> La API de Instagram con inicio de sesión de Instagram existe para que las herramientas de terceros publiquen, lean métricas y contesten comentarios. Es la misma que usan los programadores de contenido grandes.</li>
+    <li><strong>Tu contraseña no sale de Instagram.</strong> Inicias sesión en la pantalla de Meta, aceptas unos permisos concretos y Meta le da a tu app un <em>token</em>: una llave que sólo abre lo que has aceptado y que puedes revocar cuando quieras.</li>
+    <li><strong>La app es tuya.</strong> No dependes de un intermediario que guarde tu acceso en su servidor. La creas tú, en tu cuenta de desarrollador, y sólo la usan las cuentas que tú añades.</li>
+    <li><strong>Los límites los pone Meta, no tu suerte.</strong> La API corta antes de que te pases: un cupo de publicaciones por API cada 24 horas (100 en la documentación actual; un carrusel cuenta como una), límites de llamadas por hora, y la skill añade los suyos: respuestas en tandas de 20 y nada se publica sin tu «sí».</li>
+  </ul>
+
+  <div class="note">
+    <span class="note-title">Dicho con precisión</span>
+    <p>Usar la API oficial cumple las condiciones de Meta; eso no te protege de lo que publiques. Si mandas cincuenta respuestas idénticas en un minuto, el problema es el spam, no la herramienta. Por eso la skill escribe cada respuesta distinta y espera tu confirmación.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     3 · ANTES
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="antes">
+  <p class="phase">Requisitos</p>
+  <h2>Antes de empezar</h2>
+  <hr class="rule">
+
+  <dl>
+    <div class="field"><dt>Cuenta profesional</dt><dd>De <strong>Creador</strong> o de <strong>Empresa</strong>, y pública. Con una cuenta personal la API no funciona. Se cambia gratis en Instagram: Configuración → <em>Tipo de cuenta y herramientas</em> → <em>Cambiar a cuenta profesional</em>. No pierdes nada.</dd></div>
+    <div class="field"><dt>Cuenta de desarrollador de Meta</dt><dd>Entra en <a href="https://developers.facebook.com/">developers.facebook.com</a> con tu Facebook, pulsa <em>Empezar</em> y verifica correo y teléfono. Es gratis y no necesitas saber programar.</dd></div>
+    <div class="field"><dt>Un agente que ejecute comandos</dt><dd><strong>Claude Code</strong>, <strong>Claude Desktop</strong> (con Cowork), <strong>Hermes</strong> u <strong>OpenClaw</strong>. Los cuatro pueden lanzar las llamadas a la API desde tu ordenador o tu servidor. En el chat web de claude.ai lo normal es que no: su entorno de código tiene la red limitada.</dd></div>
+    <div class="field"><dt>No hace falta</dt><dd>Página de Facebook, revisión de la app por Meta ni verificación de empresa. Para tu propia cuenta basta el acceso estándar que Meta da a quien tiene un rol en la app. La página de Facebook sólo entra en juego en el <a href="#referentes">extra</a>.</dd></div>
+  </dl>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     4 · META
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="meta">
+  <p class="phase">Fase 1 · La conexión oficial</p>
+  <h2>La conexión oficial con Meta</h2>
+  <hr class="rule">
+
+  <p>Vas a crear una app en el panel de Meta (es sólo una ficha, no hay que programar nada), darle permiso sobre tu cuenta de Instagram y sacar el token. Unos diez minutos. Meta cambia nombres de botones a menudo; si alguno no coincide, busca el más parecido: el orden no cambia.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Crea la app</h3>
+    <div class="step-body">
+      <p>En <a href="https://developers.facebook.com/apps/">developers.facebook.com/apps</a>, <em>Crear app</em>.</p>
+      <dl>
+        <div class="field"><dt>Nombre</dt><dd>El que quieras, por ejemplo <strong>Agente de contenido</strong>. <strong>Sin</strong> «Instagram», «Insta», «IG» ni «Facebook»: Meta rechaza nombres con sus marcas.</dd></div>
+        <div class="field"><dt>Correo de contacto</dt><dd>El tuyo.</dd></div>
+        <div class="field"><dt>Caso de uso</dt><dd><strong>Administrar mensajes y contenido en Instagram</strong> si te lo ofrece. Si no aparece, elige <strong>Otro</strong> y, después, tipo <strong>Empresa</strong>.</dd></div>
+        <div class="field"><dt>Portfolio comercial</dt><dd>Puedes omitirlo. Sólo hace falta si algún día pides la revisión de Meta.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Añade Instagram a la app</h3>
+    <div class="step-body">
+      <p>En el panel de la app, busca el producto <strong>Instagram</strong> y pulsa <em>Configurar</em>. Se abre <strong>Configuración de la API con inicio de sesión de Instagram</strong> (<em>API setup with Instagram login</em>). Esa es la pantalla de todo lo que sigue.</p>
+      <div class="note">
+        <span class="note-title">Inicio de sesión de Instagram, no de Facebook</span>
+        <p>Meta ofrece dos variantes de la API. La de <strong>inicio de sesión de Instagram</strong> es la nueva, no pide página de Facebook y cubre los agentes 1 a 4. La de Facebook sólo la necesitas para el <a href="#referentes">extra</a> del agente 5.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Revisa los permisos</h3>
+    <div class="step-body">
+      <p>En la misma pantalla verás los permisos de la API. La skill usa estos cuatro; si alguno aparece desactivado, actívalo:</p>
+      <dl>
+        <div class="field"><dt>instagram_business_basic</dt><dd>Leer tu perfil y tus publicaciones.</dd></div>
+        <div class="field"><dt>instagram_business_manage_insights</dt><dd>Leer alcance, visualizaciones, guardados y la demografía de tus seguidores.</dd></div>
+        <div class="field"><dt>instagram_business_manage_comments</dt><dd>Leer, responder y ocultar comentarios.</dd></div>
+        <div class="field"><dt>instagram_business_content_publish</dt><dd>Publicar fotos, carruseles y reels.</dd></div>
+      </dl>
+      <p>Mientras la app esté en <strong>modo desarrollo</strong> (lo está por defecto, y así se queda), estos permisos funcionan con las cuentas que tienen un rol en ella sin pasar la revisión de Meta. Que es justo lo que quieres.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">04</span>
+    <h3>Añade tu cuenta de Instagram como tester</h3>
+    <div class="step-body">
+      <p>En <em>Roles de la app → Roles</em>, <em>Añadir personas</em> → <strong>Tester de Instagram</strong> y escribe tu usuario. Instagram te manda una invitación: acéptala en la web de Instagram, en <em>Configuración → Permisos de sitios web → Apps y sitios web → Invitaciones de tester</em>.</p>
+      <p>En algunos paneles este paso va dentro del siguiente: al pulsar <em>Añadir cuenta</em> e iniciar sesión, queda añadida directamente. Cualquiera de las dos vías vale.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">05</span>
+    <h3>Genera el token</h3>
+    <div class="step-body">
+      <p>Vuelve a <em>Configuración de la API con inicio de sesión de Instagram</em> → <strong>Generar tokens de acceso</strong>. Junto a tu cuenta, <em>Generar token</em>. Se abre la pantalla de Instagram: inicias sesión ahí (en la de Meta, no en ninguna otra), aceptas los permisos y te enseña el token.</p>
+      <p>Cópialo, y copia también el <strong>ID de la cuenta</strong> que aparece al lado de tu usuario. Es un token de larga duración: vale <strong>60 días</strong> y se renueva (lo verás <a href="#renovar">más abajo</a>).</p>
+      <div class="warn">
+        <span class="warn-title">El token es una llave de tu cuenta</span>
+        <p>Con él se puede publicar en tu nombre. No lo pegues en un chat, en un documento compartido ni en un repositorio. En el paso 7 va a un archivo que sólo lees tú, y la skill tiene prohibido enseñarlo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">06</span>
+    <h3>Lo que no tocas</h3>
+    <div class="step-body">
+      <p>Los <em>webhooks</em>, la configuración del inicio de sesión para empresas y la <em>Revisión de la app</em> que te sugiere el panel son para apps que van a usar desconocidos. Para tu cuenta (o la de un cliente, ver <a href="#negocios">más abajo</a>) no hacen falta. Y la <strong>clave secreta de la app</strong> no se comparte con nadie, tampoco con tu agente: la skill no la usa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     5 · GUARDAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="guardar">
+  <p class="phase">Fase 2 · En tu ordenador</p>
+  <h2>Guardar el token y probar</h2>
+  <hr class="rule">
+
+  <div class="step">
+    <span class="step-num">07</span>
+    <h3>Crea el archivo de credenciales</h3>
+    <div class="step-body">
+      <p>En la terminal del ordenador o servidor donde corre tu agente (en Mac, la app <em>Terminal</em>). Sustituye los dos valores por los del paso 5:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre><span class="c"># crea el archivo, sólo legible por ti</span>
+umask 077
+cat &gt; ~/.instagram-agente.env &lt;&lt;'FIN'
+IG_TOKEN=<span class="k">PEGA_AQUI_EL_TOKEN</span>
+IG_USER_ID=<span class="k">PEGA_AQUI_EL_ID</span>
+FIN</pre>
+      </div>
+      <p>Es el único sitio donde vive el token. La skill lo lee de ahí en cada llamada, sin escribirlo en la conversación.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">08</span>
+    <h3>Comprueba que conecta</h3>
+    <div class="step-body">
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>set -a; . ~/.instagram-agente.env; set +a
+curl -sG "https://graph.instagram.com/me" \
+  --data-urlencode "fields=user_id,username,account_type,followers_count,media_count" \
+  --data-urlencode "access_token=$IG_TOKEN"</pre>
+      </div>
+      <div class="ok">
+        <span class="ok-title">Bien</span>
+        <p>Te devuelve tu usuario, el tipo de cuenta y tus seguidores. Si sale un <code>error</code>, ve a <a href="#diagnostico">Diagnóstico</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     6 · INSTALAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="instalar">
+  <p class="phase">Fase 3 · La skill</p>
+  <h2>Instalar la skill en tu agente</h2>
+  <hr class="rule">
+
+  <p>Es el mismo archivo para los cuatro; sólo cambia dónde se deja.</p>
+
+  <div class="fork pick">
+    <h3>Claude Desktop (Cowork)</h3>
+    <p>Descarga el <code>.zip</code> de arriba y súbelo en <em>Ajustes → Capacidades → Skills</em>. Trabaja en una carpeta de tu ordenador para que pueda ejecutar comandos.</p>
+  </div>
+  <div class="fork">
+    <h3>Claude Code</h3>
+    <p>Descomprime el <code>.zip</code> en <code>~/.claude/skills/</code>, de forma que quede <code>~/.claude/skills/instagram-agentes/SKILL.md</code>.</p>
+  </div>
+  <div class="fork">
+    <h3>Hermes</h3>
+    <p>Lo mismo en <code>~/.hermes/skills/instagram-agentes/SKILL.md</code>. Con el gateway encendido, la usas desde Telegram o WhatsApp.</p>
+  </div>
+  <div class="fork">
+    <h3>OpenClaw</h3>
+    <p>En la carpeta <code>skills/</code> de tu espacio de trabajo (o en <code>~/.openclaw/skills/</code>), con la misma estructura: <code>instagram-agentes/SKILL.md</code>.</p>
+  </div>
+
+  <div class="note">
+    <span class="note-title">El agente tiene que poder leer el archivo de credenciales</span>
+    <p>Si tu agente corre en un servidor, el paso 7 se hace en ese servidor, no en tu portátil. Y si lo tienes en un contenedor, el archivo tiene que estar dentro.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     7 · USAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="usar">
+  <p class="phase">Fase 4 · El día a día</p>
+  <h2>Usar los cinco agentes</h2>
+  <hr class="rule">
+
+  <p>No hay comandos que memorizar: le pides lo que quieres y la skill elige el agente. Estas son las peticiones que mejor funcionan para empezar.</p>
+
+  <h3>1 · Textos</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill instagram-agentes: escríbeme el texto del reel de mañana. Va de <span class="k">TEMA</span>.</pre>
+  </div>
+
+  <h3>2 · Comentarios</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill instagram-agentes: revisa los comentarios sin responder de mis últimas publicaciones y prepárame las respuestas.</pre>
+  </div>
+  <p>Te enseña una tabla. Le dices cuáles publica («todas menos la 4», «cambia la 2 por…») y sólo entonces responde.</p>
+
+  <h3>3 · Perfil</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill instagram-agentes: audita mi perfil y dime qué cambiar para que quien entre me siga.</pre>
+  </div>
+  <p>Los cambios los haces tú: la API no deja tocar la bio, y mejor así.</p>
+
+  <h3>4 · Plan semanal</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill instagram-agentes: planifícame la semana que viene. Este mes quiero <span class="k">OBJETIVO</span>.</pre>
+  </div>
+  <p>Para que publique él, el archivo tiene que estar en una URL pública (JPEG para imágenes, MP4 para reels): es un requisito de la API. La API publica al momento; si quieres que salga a una hora, se lo encargas como tarea programada de tu agente.</p>
+
+  <h3>5 · Reels virales</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill instagram-agentes: busca qué reels están funcionando en estas cuentas de mi nicho y escríbeme un guion nuevo: <span class="k">@cuenta1 @cuenta2 @cuenta3</span></pre>
+  </div>
+  <p>Con el <a href="#referentes">extra</a> configurado, lee esas cuentas por la API, compara cada reel con la media de su propia cuenta y te da los cinco que más han destacado, con su enlace. Sin el extra, le pasas tú los enlaces. En los dos casos te pedirá la transcripción de los elegidos, y con ella te explica el gancho, cómo lo cuentan y cómo terminan, y te escribe el guion con tu forma de hablar.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     8 · REFERENTES
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="referentes">
+  <p class="phase">Extra · Agente 5 en automático</p>
+  <h2>Que lea a tus referentes solo</h2>
+  <hr class="rule">
+
+  <p>Leer las publicaciones y visualizaciones de <em>otras</em> cuentas profesionales se hace con <strong>Business Discovery</strong>, y Meta sólo lo ofrece en la variante de la API con inicio de sesión de Facebook. Es opcional: sin esto, el agente 5 funciona igual con los enlaces que le pases.</p>
+
+  <dl>
+    <div class="field"><dt>Requisito</dt><dd>Tu cuenta de Instagram profesional, vinculada a una <strong>página de Facebook</strong> que administres. Se vincula desde la página: <em>Configuración → Cuentas vinculadas → Instagram</em>.</dd></div>
+    <div class="field"><dt>Qué cuentas puede leer</dt><dd>Sólo cuentas <strong>profesionales</strong> y públicas, y no las que tienen restricción de edad. Devuelve texto, fecha, «me gusta», comentarios y visualizaciones de los reels; no el vídeo ni el audio.</dd></div>
+  </dl>
+
+  <div class="step">
+    <span class="step-num">09</span>
+    <h3>Saca un token en el explorador de la API</h3>
+    <div class="step-body">
+      <p>Abre el <a href="https://developers.facebook.com/tools/explorer/">Explorador de la API Graph</a>. Arriba a la derecha, elige <strong>tu app</strong> y <em>Token de acceso de usuario</em>. En permisos, añade:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>instagram_basic, instagram_manage_insights, pages_show_list, pages_read_engagement, business_management</pre>
+      </div>
+      <p>Pulsa <em>Generate Access Token</em>, inicia sesión con tu Facebook y marca tu página y tu cuenta de Instagram.</p>
+      <p>Si el explorador no te deja añadir esos permisos, añade a tu app el caso de uso de Instagram con inicio de sesión de Facebook (en el panel: <em>Casos de uso → Añadir</em>) y vuelve a intentarlo.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">10</span>
+    <h3>Encuentra el ID de tu Instagram en Facebook</h3>
+    <div class="step-body">
+      <p>En el mismo explorador, con método <code>GET</code>, pega esta consulta y pulsa <em>Enviar</em>:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>me/accounts?fields=name,instagram_business_account</pre>
+      </div>
+      <p>Junto a tu página verás <code>instagram_business_account</code> con un <code>id</code>. Ese es tu <code>IG_BIZ_ID</code>. Es distinto del ID del paso 5, y es normal.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">11</span>
+    <h3>Alarga el token a 60 días</h3>
+    <div class="step-body">
+      <p>El token del explorador dura una hora. Pulsa el icono <em>i</em> junto al token → <em>Abrir en el depurador de tokens</em> → <strong>Ampliar token de acceso</strong>. El nuevo dura unos 60 días. Ese es tu <code>FB_TOKEN</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">12</span>
+    <h3>Añádelo al archivo</h3>
+    <div class="step-body">
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>cat &gt;&gt; ~/.instagram-agente.env &lt;&lt;'FIN'
+FB_TOKEN=<span class="k">PEGA_AQUI_EL_TOKEN_AMPLIADO</span>
+IG_BIZ_ID=<span class="k">PEGA_AQUI_EL_ID</span>
+FIN</pre>
+      </div>
+      <p>A partir de ahí, el agente 5 lee a tus referentes él solo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     9 · RENOVAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="renovar">
+  <p class="phase">Mantenimiento</p>
+  <h2>Los 60 días del token</h2>
+  <hr class="rule">
+
+  <p>El token de Instagram caduca a los 60 días si no se renueva. Renovarlo da otro de 60 días, siempre que tenga más de 24 horas y no haya caducado. La skill lo hace sola cuando le quedan menos de siete días; si prefieres hacerlo tú:</p>
+
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>set -a; . ~/.instagram-agente.env; set +a
+curl -sG "https://graph.instagram.com/refresh_access_token" \
+  --data-urlencode "grant_type=ig_refresh_token" \
+  --data-urlencode "access_token=$IG_TOKEN"</pre>
+  </div>
+
+  <p>Lo que devuelve es el token nuevo: sustitúyelo en el archivo. Lo más cómodo es pedirle a tu agente una tarea programada mensual que lo haga. Si se te pasa y caduca, no pasa nada grave: repites el <a href="#meta">paso 5</a>.</p>
+
+  <p>El <code>FB_TOKEN</code> del extra no se renueva así: cuando caduque, repite los pasos 9 y 11.</p>
+
+  <div class="note">
+    <span class="note-title">Cortar el acceso en un segundo</span>
+    <p>En Instagram, <em>Configuración → Permisos de sitios web → Apps y sitios web</em>: quitas la app y el token deja de servir al momento.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     10 · NEGOCIOS
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="negocios">
+  <p class="phase">Para cobrarlo</p>
+  <h2>Montárselo a un negocio</h2>
+  <hr class="rule">
+
+  <p>Lo mismo que has hecho con tu cuenta se puede hacer con la de un cliente y cobrarle una cuota por llevarla. Tres formas, de más limpia a más escalable:</p>
+
+  <div class="mode pick">
+    <h3>La app es del cliente <span class="tag">esta</span></h3>
+    <p>Haces con él los pasos 1 a 8 en su cuenta de desarrollador. El token es suyo y, si dejáis de trabajar juntos, lo revoca y ya está. Es la opción más clara para los dos y la que menos explicaciones necesita.</p>
+  </div>
+  <div class="mode">
+    <h3>Su cuenta, como tester de tu app</h3>
+    <p>Añades su Instagram como tester en tu app (paso 4), acepta la invitación y generas su token. Funciona sin revisión de Meta porque la cuenta tiene un rol en la app. Va bien para unos pocos clientes; deja por escrito que te autoriza.</p>
+  </div>
+  <div class="mode">
+    <h3>Producto para cualquiera</h3>
+    <p>Si quieres que cualquier negocio se conecte solo desde tu web, tu app necesita <strong>acceso avanzado</strong>: verificación de empresa, política de privacidad publicada y pasar la revisión de la app de Meta con un vídeo de cómo se usa cada permiso. Ya es un proyecto, no una tarde.</p>
+  </div>
+
+  <div class="caution">
+    <span class="caution-title">Una cuenta, un archivo</span>
+    <p>Con varios clientes, un archivo de credenciales por cuenta (<code>~/.instagram-agente-cliente1.env</code>…) y dile a tu agente cuál cargar. Así nunca se publica en la cuenta equivocada.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     11 · DIAGNÓSTICO
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="diagnostico">
+  <p class="phase">Si algo falla</p>
+  <h2>Diagnóstico</h2>
+  <hr class="rule">
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Síntoma</th><th>Qué pasa y cómo se arregla</th></tr></thead>
+      <tbody>
+        <tr><td>No puedo añadir mi cuenta en el panel</td><td>Es personal o privada. Pásala a profesional y pública (sección <a href="#antes">Antes de empezar</a>).</td></tr>
+        <tr><td>Meta no acepta el nombre de la app</td><td>Lleva una marca suya («Insta», «IG»…). Cámbialo por uno neutro.</td></tr>
+        <tr><td>Error <code>190</code> o «token expired»</td><td>El token ha caducado o lo has revocado. Repite el paso 5.</td></tr>
+        <tr><td>Error <code>10</code> o «does not have permission»</td><td>Falta un permiso del paso 3, o la cuenta no ha aceptado la invitación de tester del paso 4.</td></tr>
+        <tr><td>«Tried accessing nonexisting field»</td><td>Meta ha retirado o renombrado un campo o una métrica. La skill repite la llamada sin él; si insiste, dile que lo quite.</td></tr>
+        <tr><td>Sin datos de público</td><td>La demografía de seguidores pide al menos 100 seguidores.</td></tr>
+        <tr><td>Error al publicar con una URL</td><td>El archivo no es accesible desde internet, o la imagen no es JPEG. Súbelo a un sitio con enlace público directo.</td></tr>
+        <tr><td>Error de cupo al publicar</td><td>Has llegado al límite de publicaciones por API en 24 horas. Espera; la skill lo consulta antes de publicar.</td></tr>
+        <tr><td>Business Discovery no encuentra una cuenta</td><td>No es profesional, tiene restricción de edad o el usuario está mal escrito.</td></tr>
+        <tr><td>El agente dice que no encuentra las credenciales</td><td>El archivo está en otra máquina u otro usuario. Mira la nota de <a href="#instalar">Instalar</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Verificado contra la documentación de la plataforma de Instagram de Meta (API con inicio de sesión de Instagram, publicación de contenido y Business Discovery) · diciembre de 2026.<br>
+  Nota de vigencia: Meta renombra pantallas del panel, métricas y límites con frecuencia. Si un botón no coincide, el orden de los pasos sigue siendo el mismo.
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>

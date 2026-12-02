@@ -30,7 +30,8 @@
                 'agentes' | 'hermes' | 'conceptos' | 'encargo' | 'pipeline' |
                 'ugc' | 'guiones' | 'fotos' | 'metodo' | 'loops' | 'rodaje' | 'radar' |
                 'cerebro' | 'reparto' | 'montaje' |
-                'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor'; la ilustración,
+                'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
+                'instagram'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -40,6 +41,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'skill-instagram-agentes',
+    titulo: 'Cinco agentes que te llevan el Instagram',
+    kicker: 'Skill · Instagram',
+    resumen: 'Skill para Claude, Hermes u OpenClaw con cinco agentes que escriben tus textos, contestan tus comentarios, revisan tu perfil, te planifican la semana y convierten los reels que mejor funcionan en tu nicho en guiones nuevos. Con la conexión oficial a la API de Meta paso a paso: sin dar tu contraseña y sin herramientas que te puedan banear.',
+    etiquetas: ['Claude', 'Skills', 'Instagram', 'API de Meta'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Skill:',
+      destacado: 'Cinco agentes',
+      resto: 'que te llevan el Instagram',
+      grafico: 'instagram',
+      color: '#9a72f8',
+      promesa: 'CONECTADOS POR LA *API OFICIAL*\nSIN DAR TU *CONTRASEÑA*'
+    }
+  },
   {
     slug: 'skill-predictor-viralidad',
     titulo: 'Predice si tu reel va a funcionar antes de publicarlo',
