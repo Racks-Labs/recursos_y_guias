@@ -448,15 +448,15 @@ td:first-child{color:var(--foreground)}
 
 .video-foot{font-size:.85rem;color:var(--mid-gray);margin:.7rem 0 0}
 
-/* antes y después · dos clips verticales lado a lado, en móvil también */
+/* antes y después · capturas verticales por parejas, en móvil también */
 .antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
 .antes-despues figure{margin:0}
-.antes-despues video{
-  display:block;width:100%;aspect-ratio:9/16;object-fit:cover;
+.antes-despues img{
+  display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;
   background:var(--surface-deep);
   border:1px solid var(--border);border-radius:var(--radius);
 }
-.antes-despues .despues video{border-color:var(--academy-orange)}
+.antes-despues .despues img{border-color:var(--academy-orange)}
 .antes-despues figcaption{
   font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted-foreground);margin:.55rem 0 0;line-height:1.5;
