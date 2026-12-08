@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+
+<title>Vídeos con IA donde tú decides cada plano · Recursos Racks Academy</title>
+<meta name="description" content="Cómo usar un vídeo de referencia —grabado con el móvil o animado en 3D por Claude— para que Higgsfield copie el movimiento, la cámara y hasta la voz. Con los modelos exactos de cada paso y los prompts para copiar.">
+<meta property="og:title" content="Vídeos con IA donde tú decides cada plano">
+<meta property="og:description" content="Tú pones el movimiento, la cámara y la voz con un vídeo de referencia; la IA pone el personaje, el escenario y el acabado. Paso a paso en Higgsfield.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="video-ia-con-referencia">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Vídeos con IA donde tú decides cada plano</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Guía · Vídeo con IA dirigido</p>
+  <h1>Tú pones el movimiento.<br>La IA pone <em>todo lo demás</em>.</h1>
+  <p class="standfirst">Escribir «un hombre camina hacia cámara y se gira» y cruzar los dedos es lotería. Grabar ese gesto con el móvil, o pedirle a Claude que lo anime en 3D, y dárselo a la IA como referencia es dirección. Esta guía es la cadena completa en Higgsfield: cómo sacar el vídeo de referencia, qué modelo copia el cuerpo, cuál copia la cámara, y cómo hacer que el personaje hable con tu voz clonada.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#idea">La idea</a> · tres cosas que controlas</li>
+      <li><a href="#mapa">El mapa</a> · la cadena entera</li>
+      <li><a href="#referencia">El vídeo de referencia</a> · paso 1</li>
+      <li><a href="#tres-d">La animación 3D con Claude</a> · qué skill usar</li>
+      <li><a href="#personaje">El personaje</a> · paso 2</li>
+      <li><a href="#motor">El motor</a> · paso 3</li>
+      <li><a href="#prompts">Los prompts</a> · para copiar</li>
+      <li><a href="#voz">La voz</a> · paso 4</li>
+      <li><a href="#acabado">Labios, montaje y acabado</a> · paso 5</li>
+      <li><a href="#claude">Todo desde Claude</a> · el conector</li>
+      <li><a href="#chuleta">La chuleta</a></li>
+      <li><a href="#linea">La línea que no se cruza</a></li>
+      <li><a href="#fallos">Fallos y arreglos</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="launch">
+  <p class="launch-label">Sirve para</p>
+  <div class="chips">
+    <span class="chip">Cortos y escenas</span>
+    <span class="chip">Anuncios</span>
+    <span class="chip">Personajes que hablan</span>
+    <span class="chip">Bailes y gestos</span>
+    <span class="chip">Planos de cámara imposibles</span>
+    <span class="chip">Explicativos</span>
+  </div>
+  <p class="launch-label">Lo que hace falta</p>
+  <p>Una cuenta de Higgsfield con créditos y un vídeo de referencia: o lo grabas tú con el móvil, o lo anima Claude en 3D. Para la voz propia, un minuto o dos de audio tuyo limpio. Todo se puede hacer en la web de Higgsfield; si tienes su conector en Claude, también desde el chat.</p>
+  <p style="font-size:.92rem;color:var(--muted-foreground)">Los nombres de modelo en <code>código</code> son los identificadores exactos del catálogo de Higgsfield. En la web aparecen con su nombre comercial, que va al lado.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="idea">
+  <p class="phase">Antes de nada</p>
+  <h2>La idea · tres cosas que controlas</h2>
+  <hr class="rule">
+
+  <p>Un modelo de vídeo que solo recibe texto se inventa tres cosas a la vez: cómo se mueve el personaje, dónde está la cámara y qué dice. Si una de las tres sale mal, se tira el clip entero. El vídeo de referencia quita esas decisiones de la ruleta y te las devuelve a ti.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Lo que controlas</th><th>De dónde sale</th><th>Qué hace la IA con ello</th></tr></thead>
+      <tbody>
+        <tr><td><strong>El movimiento</strong></td><td>Tu cuerpo grabado, o un maniquí 3D animado</td><td>Lo copia gesto a gesto sobre tu personaje</td></tr>
+        <tr><td><strong>La cámara</strong></td><td>Cómo moviste el móvil, o la cámara virtual del 3D</td><td>Repite el encuadre, el travelling, el giro</td></tr>
+        <tr><td><strong>Lo que se dice</strong></td><td>Tu texto, leído con tu voz clonada</td><td>Lo pone en la boca del personaje, con los labios sincronizados</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Lo que <em>no</em> tienes que hacer bien en la referencia: la luz, el decorado, la ropa, la cara. Eso lo pone la IA. <strong>Una referencia fea con el movimiento correcto vale más que una bonita con el movimiento equivocado.</strong> Un maniquí gris en una habitación vacía es una referencia perfecta.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="mapa">
+  <p class="phase">El mapa</p>
+  <h2>La cadena entera</h2>
+  <hr class="rule">
+
+  <p class="flow">vídeo de referencia → imagen del personaje → modelo con referencia → voz clonada → labios → montaje</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Paso</th><th>Qué sale</th><th>Con qué</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Referencia</td><td>Un clip corto con el gesto y la cámara</td><td>El móvil, o Claude animando en 3D</td></tr>
+        <tr><td>2 · Personaje</td><td>Una imagen fija de quien va a salir</td><td>Soul, GPT Image o Nano Banana</td></tr>
+        <tr><td>3 · Motor</td><td>El clip ya con el personaje</td><td>Kling 3.0 Motion Control, Genjutsu o Seedance 2.5</td></tr>
+        <tr><td>4 · Voz</td><td>El audio del diálogo con tu voz</td><td>Crear voz + Eleven v4 dentro de Higgsfield</td></tr>
+        <tr><td>5 · Acabado</td><td>Labios sincronizados, reencuadre, montaje</td><td>Sync Lipsync 3, Reframe, Topaz, tu editor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ok">
+    <span class="ok-title">La regla de oro</span>
+    <p><strong>Un plano, una referencia, un clip.</strong> No intentes meter una escena de un minuto en una sola generación. Divide la escena en planos de 3 a 10 segundos, saca una referencia por plano y monta al final. Es como se rueda de verdad, y es lo que hace que cada plano salga bien a la primera o a la segunda.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="referencia">
+  <p class="phase">Paso 1</p>
+  <h2>El vídeo de referencia</h2>
+  <hr class="rule">
+
+  <p>Hay tres caminos. Los tres acaban en lo mismo: un MP4 corto donde se ve claro el movimiento y la cámara.</p>
+
+  <div class="fork pick">
+    <h3>A · Grabarlo tú con el móvil <span class="tag">el más rápido</span></h3>
+    <p>Tú (o quien sea) haces el gesto delante de la cámara. Si quieres un travelling, caminas con el móvil. Si el personaje habla, dices la frase de verdad mientras grabas: luego te sirve para clavar el ritmo y los labios.</p>
+    <p class="flow">móvil → actúas el plano → recortas a 3–10 s → subes</p>
+  </div>
+
+  <div class="fork">
+    <h3>B · Que Claude lo anime en 3D</h3>
+    <p>Para lo que no puedes grabar: un plano cenital, una grúa, un dron que entra por una ventana, un personaje que cae desde un tejado. Claude monta la escena en Blender con maniquíes y una cámara virtual, la anima y la renderiza en MP4. Lo explico en <a href="#tres-d">la sección siguiente</a>.</p>
+    <p class="flow">describes el plano → Claude monta escena y cámara → render MP4 → subes</p>
+  </div>
+
+  <div class="fork">
+    <h3>C · Un vídeo que ya existe</h3>
+    <p>Una escena de una película para copiar un movimiento de cámara, un baile viral, un clip de stock. Funciona igual, con una condición: que tengas derecho a usarlo y que el resultado no sea una copia reconocible del original. Ver <a href="#linea">la línea que no se cruza</a>.</p>
+  </div>
+
+  <h3>Cómo tiene que ser una buena referencia</h3>
+
+  <dl>
+    <div class="field"><dt>Duración</dt><dd><strong>Entre 3 y 10 segundos</strong> por plano. Motion Control acepta referencias de 3 a 30 s y Seedance 2.0 de 2 a 15 s, pero cuanto más largo el plano, más se desvía el resultado.</dd></div>
+    <div class="field"><dt>Sin cortes</dt><dd>Un plano continuo. Si la referencia tiene un corte de montaje dentro, el modelo intenta fundir los dos planos en uno y sale un engendro.</dd></div>
+    <div class="field"><dt>Cuerpo visible</dt><dd>Si vas a copiar el movimiento del cuerpo, que se vea entero, o al menos de cintura para arriba, sin que salga de cuadro ni lo tape nada.</dd></div>
+    <div class="field"><dt>Una acción</dt><dd>Un gesto claro por plano. «Se gira y señala» sí; «se gira, señala, se sienta y bebe» no.</dd></div>
+    <div class="field"><dt>Fondo limpio</dt><dd>Pared lisa o habitación vacía. Lo que haya detrás se cuela en el resultado si eliges que el fondo salga del vídeo.</dd></div>
+    <div class="field"><dt>Formato</dt><dd>Grábalo ya en el formato final: <strong>vertical 9:16</strong> para reels, 16:9 para YouTube. Reencuadrar luego se puede, pero pierdes control del plano.</dd></div>
+    <div class="field"><dt>Luz</dt><dd>Suficiente para que se vean las manos y la cara sin grano. La luz bonita no importa: no se copia.</dd></div>
+  </dl>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="tres-d">
+  <p class="phase">Paso 1 · camino B</p>
+  <h2>La animación 3D con Claude · qué skill usar</h2>
+  <hr class="rule">
+
+  <p>Hay cinco herramientas que salen siempre en esta conversación, y no hacen lo mismo. La pregunta que decide es una: <strong>¿necesitas un espacio 3D con una cámara que se mueve por él, o necesitas gráficos animados?</strong> Para el vídeo de referencia casi siempre es lo primero, y eso es Blender.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Herramienta</th><th>Qué es</th><th>Para la referencia</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Higgsfield 3D Jutsu</strong></td><td>Blender en la nube de Higgsfield, manejado por Claude con su conector. Nada que instalar</td><td><strong>La mejor opción.</strong> Escena, maniquí, cámara y render a MP4, y gratis mientras construyes</td></tr>
+        <tr><td><strong>Higgsfield use Blender</strong></td><td>Lo mismo, pero con el Blender de tu ordenador</td><td>Si ya trabajas en Blender y quieres los <code>.blend</code> en local</td></tr>
+        <tr><td><strong>Blender MCP</strong></td><td>Conector abierto de la comunidad que une Claude con Blender (ahora se publica como <code>mcp-for-blender</code>)</td><td>Alternativa sin Higgsfield, también en local</td></tr>
+        <tr><td><strong>Remotion</strong></td><td>Vídeo programado en React. Tiene skills oficiales para Claude Code</td><td>Para motion graphics, textos y datos. Puede hacer 3D con Three.js, pero es más trabajo</td></tr>
+        <tr><td><strong>HyperFrames</strong></td><td>Vídeo hecho en HTML, de HeyGen. Tiene skills para Claude Code</td><td>Para rótulos, subtítulos y gráficos sobre el vídeo final. No para la referencia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-title">Remotion y HyperFrames, en su sitio</span>
+    <p>Las dos son muy buenas, pero para la <em>otra punta</em> de la cadena: el montaje. Con ellas Claude anima titulares, subtítulos, contadores, logos y transiciones encima del vídeo final. Si buscas que un personaje camine por un pasillo con la cámara siguiéndole, eso es Blender.</p>
+  </div>
+
+  <div class="mode pick">
+    <h3>Opción recomendada · Higgsfield 3D Jutsu <span class="tag">esta</span></h3>
+    <p>Claude escribe el Python de Blender, lo ejecuta en la nube de Higgsfield y te devuelve el render. <strong>Construir, editar y renderizar la escena no gasta créditos</strong>; solo los gastas cuando conviertes ese render en vídeo de IA. Se escribe <code>/3d-jutsu</code> en el chat con el conector de Higgsfield activo, o se le pide directamente una escena 3D.</p>
+  </div>
+
+  <div class="mode">
+    <h3>Higgsfield use Blender · tu Blender, en local</h3>
+    <p>Requisitos: <strong>Node.js 24 o superior y Blender 4.2 o superior</strong> en tu ordenador. No necesita add-on ni tener Blender abierto: lo lanza en segundo plano. Se instala desde Claude Code en local (no desde el chat web ni desde Cowork) escribiendo <code>/use-blender</code> con el conector de Higgsfield activo; Claude hace la instalación del paquete <code>fnf-blender-mcp</code> y lo registra solo.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Pídele el plano como se lo pedirías a un operador</h3>
+    <div class="step-body">
+      <p>No hace falta saber Blender. Hace falta describir el plano con lo que importa: qué hace el personaje, dónde está la cámara, cómo se mueve y cuánto dura. Esta plantilla está pensada para que Claude saque una referencia útil y no una escena bonita:</p>
+
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre><span class="c"># Pegar en Claude con el conector de Higgsfield activo</span>
+/3d-jutsu
+Quiero una animación de previsualización (previs) para usarla como
+vídeo de referencia en un modelo de vídeo con IA. No busco que quede
+bonita: busco que el movimiento y la cámara se lean claros.
+
+Escena: <span class="k">un pasillo de oficina de 10 metros, paredes lisas</span>
+Personaje: un maniquí humano gris, proporciones reales (1,80 m),
+sin detalle de cara ni ropa.
+Acción: <span class="k">camina hacia cámara 3 metros, se para, gira la cabeza a su
+izquierda y señala con el brazo derecho</span>.
+Cámara: <span class="k">empieza en plano general a la altura de los ojos y hace un
+travelling hacia atrás mientras él avanza; al pararse, la cámara se
+acerca hasta plano medio</span>.
+Duración: <span class="k">6 segundos</span> a 24 fps.
+Formato: <span class="k">vertical 1080×1920</span>.
+
+Luz plana y neutra, suelo con una rejilla sutil para que se note el
+movimiento de cámara. Renderiza en EEVEE a baja calidad, enséñame un
+fotograma del principio, otro del medio y otro del final antes del
+vídeo, y luego dame el MP4.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Corrige en el mismo chat, como en un rodaje</h3>
+    <div class="step-body">
+      <p>Lo normal es que el primer render tenga algo mal: el giro es demasiado rápido, la cámara corta la cabeza, el maniquí flota. Se corrige hablando: «el giro que dure el doble», «baja la cámara 20 cm», «que los pies toquen el suelo». Claude cambia la escena, vuelve a renderizar y no te cuesta créditos.</p>
+      <div class="ok">
+        <span class="ok-title">Cómo saber que está lista</span>
+        <p>Mira el MP4 sin sonido y sin contexto. Si entiendes el plano —quién hace qué y cómo se mueve la cámara— en el primer visionado, la referencia está lista. Si tienes que explicarla, no.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Si prefieres Remotion o HyperFrames para otra parte</h3>
+    <div class="step-body">
+      <p>Para los gráficos del montaje final, estas son las skills oficiales. Se instalan en Claude Code dentro de la carpeta del proyecto:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre><span class="c"># Remotion · vídeo programado en React</span>
+npx skills add remotion-dev/skills
+
+<span class="c"># HyperFrames · vídeo hecho en HTML (HeyGen)</span>
+npx skills add heygen-com/hyperframes</pre>
+      </div>
+      <p>En Remotion, si ya estás dentro de un proyecto, vale también <code>npx remotion skills add</code>; y si quieres 3D, su paquete <code>@remotion/three</code> mete React Three Fiber en el vídeo. En HyperFrames, al instalar elige <strong>Core Skills</strong>; renderiza a MP4 con <code>npx hyperframes render</code> y pide Node 22.19 o superior y FFmpeg.</p>
+      <p>Y si quieres Blender en local sin Higgsfield, el conector abierto se instala con <code>uvx mcp-for-blender setup</code> y se registra en Claude Code con <code>claude mcp add blender uvx mcp-for-blender</code>. Guarda tu escena antes de usarlo: ejecuta Python dentro de tu Blender.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="personaje">
+  <p class="phase">Paso 2</p>
+  <h2>El personaje</h2>
+  <hr class="rule">
+
+  <p>Todos los motores de esta guía necesitan <strong>una imagen fija</strong> de quién va a aparecer. Esa imagen manda sobre la cara, la ropa, el estilo y, si quieres, el escenario.</p>
+
+  <dl>
+    <div class="field"><dt>Encuadre</dt><dd>El mismo que la referencia. Si el vídeo es un plano entero, la imagen también. Si la imagen es un primer plano y el vídeo un plano general, el modelo se inventa el cuerpo y suele fallar.</dd></div>
+    <div class="field"><dt>Postura</dt><dd>Lo más parecida a la del <strong>primer fotograma</strong> de la referencia. Truco: saca ese fotograma y pídele al modelo de imagen que lo use como referencia de pose.</dd></div>
+    <div class="field"><dt>Brazos a la vista</dt><dd>Para Motion Control, Higgsfield pide brazos y manos visibles, espacio alrededor del cuerpo y fondo limpio. Un personaje con los brazos pegados o cortados por el encuadre no sabe dónde poner los del vídeo.</dd></div>
+    <div class="field"><dt>Manos libres</dt><dd>Sin objetos en las manos salvo que el plano los necesite. Lo que sujete en la foto lo va a sujetar todo el clip.</dd></div>
+    <div class="field"><dt>Una sola vez</dt><dd>Generas la imagen del personaje una vez y la reutilizas en todos los planos. Regenerarla en cada plano es la causa número uno de que la cara cambie entre corte y corte.</dd></div>
+  </dl>
+
+  <div class="note">
+    <span class="note-title">Si el personaje eres tú</span>
+    <p>Higgsfield deja entrenar un personaje propio con tus fotos (Soul ID) para que la cara se mantenga entre imágenes. Con eso generas tu imagen de partida en cada escenario y la llevas al motor.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="motor">
+  <p class="phase">Paso 3</p>
+  <h2>El motor · qué modelo copia qué</h2>
+  <hr class="rule">
+
+  <p>Aquí está la decisión que más gente hace mal. Hay modelos que <strong>calcan el cuerpo</strong> y modelos que <strong>se inspiran en el vídeo</strong>. Los primeros clavan el gesto pero te dejan poco margen; los segundos te dejan cambiarlo todo pero son menos literales.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Quieres…</th><th>Modelo</th><th>Cómo funciona</th></tr></thead>
+      <tbody>
+        <tr><td>Que el personaje haga <strong>exactamente</strong> lo que hace la referencia (baile, gesto, actuación)</td><td><code>kling3_0</code> Motion Control · Kling 3.0</td><td>Una imagen del personaje + el vídeo. Lo dirige el vídeo, no el texto. Copia el movimiento del cuerpo y el de cámara. 720p o 1080p</td></tr>
+        <tr><td>Lo mismo, pero con <strong>varios personajes</strong> a la vez</td><td><code>hf_mult_motion_control</code> · Genjutsu</td><td>De 1 a 49 imágenes de sujetos + un vídeo que manda el movimiento. La versión Lite llega a 15 s y 10 imágenes</td></tr>
+        <tr><td>Copiar <strong>la cámara y la puesta en escena</strong>, con libertad de estilo, decorado y acción</td><td><code>seedance_2_5</code> · Seedance 2.5, modo <code>omni_reference</code></td><td>Hasta 10 vídeos y 30 imágenes de referencia + prompt. De 4 a 30 s, hasta 4K, con audio nativo</td></tr>
+        <tr><td>Lo anterior con <strong>control de cine</strong>: lente, luz, ritmo, género, época, color</td><td><code>cinematic_studio_video_4_0</code> · Cinema Studio 4.0</td><td>Los mismos modos que Seedance 2.5 y controles de dirección encima</td></tr>
+        <tr><td>Animar <strong>un boceto</strong> siguiendo el tiempo de un vídeo</td><td><code>draw_to_video</code> · Draw to Video</td><td>El vídeo marca movimiento y ritmo; el dibujo, lo que se ve</td></tr>
+        <tr><td><strong>Cambiar una cosa</strong> de un vídeo ya hecho (una prenda, un objeto, una persona)</td><td><code>hf_mult_replace_object</code> · Genjutsu, o <code>seedance_2_5</code> en modo <code>video_edit</code></td><td>El vídeo se mantiene; cambia lo que señalas</td></tr>
+        <tr><td><strong>Alargar</strong> un plano que se queda corto</td><td><code>seedance_2_5</code> en modo <code>video_extension</code></td><td>Continúa el vídeo hacia delante o hacia atrás</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fork pick">
+    <h3>Si dudas: Kling 3.0 Motion Control para el cuerpo, Seedance 2.5 para la cámara</h3>
+    <p>Con referencia grabada por ti donde importa la actuación —gestos, miradas, un baile—, Motion Control. Con referencia 3D donde importa el movimiento de cámara y quieres que la IA ponga el decorado y la acción, Seedance 2.5 en <code>omni_reference</code>.</p>
+  </div>
+
+  <h3>Motion Control: la decisión del fondo</h3>
+
+  <p>Motion Control no lleva prompt, pero tiene un ajuste que lo cambia todo, <strong>de dónde sale el fondo</strong>:</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Ajuste</th><th>Qué pasa</th><th>Úsalo cuando</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fondo de la imagen</strong></td><td>El personaje se mueve dentro del escenario de su foto</td><td>La referencia es tu salón o un render gris y quieres otro sitio</td></tr>
+        <tr><td><strong>Fondo del vídeo</strong></td><td>El personaje sustituye a quien sale en la referencia, en su mismo sitio</td><td>El escenario de la referencia ya es el bueno</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <span class="warn-title">Prueba barato antes de gastar</span>
+    <p>Saca la primera versión en la calidad más baja (720p en Motion Control, borrador de 480p en Seedance 2.5, que luego se puede finalizar a más resolución durante siete días). Cuando el movimiento y la cámara están bien, subes la resolución. Generar todo directamente en 1080p o 4K es la forma más rápida de quemar créditos.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="prompts">
+  <p class="phase">Paso 3 · los textos</p>
+  <h2>Los prompts para copiar</h2>
+  <hr class="rule">
+
+  <p>Para Seedance 2.5 y Cinema Studio. Van en inglés porque los modelos responden mejor a ese vocabulario de rodaje. En la web, las referencias se citan por su número según el orden en que las subes: la primera imagen es la 1, el primer vídeo es el 1.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Copiar solo la cámara</h3>
+    <div class="step-body">
+      <p>Para cuando la referencia es un render 3D y quieres que la IA ponga personaje, decorado y acción nuevos sobre el mismo movimiento de cámara.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Use video 1 only as a camera reference: replicate its exact camera
+path, speed, framing and lens feel. Ignore its gray mannequin, set
+and lighting.
+The character is the person in image 1, same face, hair and outfit.
+Scene: <span class="k">a rainy neon street in Tokyo at night, wet asphalt reflections</span>.
+Action: <span class="k">the character walks toward camera and stops, looking left</span>.
+Cinematic, natural skin texture, realistic motion, no text on screen.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Copiar cámara y movimiento del cuerpo</h3>
+    <div class="step-body">
+      <p>Para cuando la acción de la referencia es la buena y solo cambias quién la hace y dónde.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Follow video 1 closely: same body movement, same timing, same camera
+movement and framing, shot by shot.
+Replace the performer with the person in image 1, keeping their face,
+hair and clothing consistent for the whole clip.
+Replace the location with <span class="k">a modern glass office at golden hour</span>.
+Keep hands and fingers anatomically correct. No morphing, no extra
+people, no text on screen.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Personaje que habla</h3>
+    <div class="step-body">
+      <p>Con el audio de la voz subido como referencia de audio (paso 4). Si no subes audio y dejas el audio nativo activado, el modelo se inventa una voz.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>The person in image 1 speaks directly to camera, delivering the line
+from audio 1 with perfectly synced lips and natural facial expression.
+Use video 1 as reference for camera framing and head movement.
+Setting: <span class="k">a small podcast studio, warm practical lights</span>.
+Medium close-up, shallow depth of field, no music, no subtitles.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-title">Lo que se escribe y lo que no</span>
+    <p>No describas en el prompt el movimiento que ya está en el vídeo: si escribes «gira a la derecha» y la referencia gira a la izquierda, el modelo duda y sale algo a medias. El prompt es para lo que la referencia <em>no</em> dice: quién, dónde, cómo se ve.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="voz">
+  <p class="phase">Paso 4</p>
+  <h2>La voz · que hable como tú</h2>
+  <hr class="rule">
+
+  <p>Aquí está la parte que convierte un clip bonito en un vídeo hecho entero con IA: que el personaje diga exactamente tu texto, con tu voz o con una voz propia, sin grabar nada más.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Crea la voz dentro de Higgsfield</h3>
+    <div class="step-body">
+      <p>En Higgsfield, <strong>Crear voz</strong>: le pones nombre y grabas en el momento o subes un audio. La voz queda guardada en tu espacio de trabajo como un elemento de referencia, y desde ahí la puedes usar con todos sus modelos de voz.</p>
+      <dl>
+        <div class="field"><dt>El audio</dt><dd>Tú solo, sin música ni eco, en una habitación con muebles. Un móvil cerca de la boca vale.</dd></div>
+        <div class="field"><dt>Cómo hablar</dt><dd>Como vas a querer que hable el personaje. Si grabas leyendo plano, la voz clonada sale plana.</dd></div>
+        <div class="field"><dt>Idioma</dt><dd>Graba en el idioma en el que vas a generar. El acento se clona con la voz.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Genera el diálogo con Eleven v4</h3>
+    <div class="step-body">
+      <p>Higgsfield trae los modelos de ElevenLabs dentro. Eliges tu voz guardada y escribes el texto.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Modelo</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td><code>elevenlabs_v4</code> · Eleven v4</td><td>Diálogos con <strong>hasta 10 voces</strong> distintas, por turnos, hasta 10.000 caracteres. El de mejor calidad</td></tr>
+            <tr><td><code>elevenlabs_v4_turbo</code> · Eleven v4 Turbo</td><td>Una sola voz, más rápido. Para un narrador o un personaje solo</td></tr>
+            <tr><td><code>seed_audio_1_5</code> · Seed Audio 1.5</td><td>Voz con indicaciones de estilo en texto, y traducción de un vídeo entero a otro idioma</td></tr>
+            <tr><td><code>audio_dubbing</code> · Audio Dubbing (ElevenLabs)</td><td>Doblar un audio ya hecho a otro idioma</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El texto admite <strong>etiquetas de interpretación</strong> entre corchetes, que ElevenLabs documenta para v3 y siguen valiendo: <code>[whispers]</code>, <code>[laughs]</code>, <code>[sighs]</code>, <code>[excited]</code>, <code>[sarcastic]</code>. Las pausas se marcan con puntos suspensivos y el énfasis con MAYÚSCULAS.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>[whispers] Nadie sabe que este vídeo... no lo ha grabado nadie.
+[excited] NI una cámara. Ni un actor. [laughs] Solo yo y una IA.</pre>
+      </div>
+      <p>Dos ajustes de Eleven v4 que conviene tocar: <strong>estabilidad</strong> (más baja = más expresiva y más variable; más alta = más plana y constante) y <strong>similitud</strong> (cuánto se pega a tu voz original). Empieza por los valores por defecto y baja la estabilidad si suena a locutor de contestador.</p>
+    </div>
+  </div>
+
+  <div class="mode pick">
+    <h3>El truco: interpreta tú, que la IA ponga la voz <span class="tag">el más natural</span></h3>
+    <p>Si en el paso 1 grabaste la referencia diciendo la frase, ya tienes la mejor interpretación posible: tus pausas, tus énfasis, tu ritmo. En vez de generar el audio desde texto, pasa ese vídeo por <code>voice_change</code> (cambio de voz) con la voz del personaje. Conserva la actuación y cambia el timbre. Y como la referencia y el audio salen de la misma toma, los labios encajan solos.</p>
+  </div>
+
+  <div class="mode">
+    <h3>Clonar en ElevenLabs directamente</h3>
+    <p>Si ya tienes la voz clonada en ElevenLabs, genera allí el audio y súbelo a Higgsfield como archivo. El resto de la cadena no cambia.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Clon en ElevenLabs</th><th>Audio que pide</th><th>Plan mínimo</th></tr></thead>
+        <tbody>
+          <tr><td>Instant Voice Cloning</td><td>Recomienda 1–2 minutos (mínimo 10 s)</td><td>Starter, 6 $/mes</td></tr>
+          <tr><td>Professional Voice Cloning</td><td>Recomienda de 30 minutos a 3 horas</td><td>Creator, 22 $/mes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="acabado">
+  <p class="phase">Paso 5</p>
+  <h2>Labios, montaje y acabado</h2>
+  <hr class="rule">
+
+  <p>Con el clip y el audio, quedan tres caminos para juntarlos:</p>
+
+  <div class="fork pick">
+    <h3>A · El audio entra en la generación</h3>
+    <p>Subes el audio como referencia en Seedance 2.5 (plantilla 03 de los prompts) y el modelo genera el clip ya hablando. Una sola generación, los labios suelen salir bien.</p>
+    <p class="flow">imagen + vídeo + audio → Seedance 2.5 → clip hablado</p>
+  </div>
+
+  <div class="fork">
+    <h3>B · Sincronizar labios después</h3>
+    <p>Si el clip ya está hecho y te gusta, pásalo por <code>sync_so</code> · <strong>Sync Lipsync 3</strong> con el audio. Rehace solo la boca. Si hablan varias personas, se le indica qué cara habla en cada tramo para que no mueva los labios del que no toca.</p>
+    <p class="flow">clip + audio → Sync Lipsync 3 → clip hablado</p>
+    <p>En la web está dentro de Lipsync Studio, junto a otros como Kling Lipsync, Higgsfield Speak 2.0 o InfiniteTalk. Si uno deja la boca blanda, prueba otro con el mismo audio.</p>
+  </div>
+
+  <div class="fork">
+    <h3>C · Cambiar la voz de un clip que ya habla</h3>
+    <p>El clip salió con audio nativo pero con una voz que no es la tuya: <code>voice_change</code> la sustituye por la de tu voz guardada. Para otro idioma, <code>dubbing</code>.</p>
+  </div>
+
+  <h3>El acabado</h3>
+
+  <dl>
+    <div class="field"><dt>Reencuadrar</dt><dd><code>reframe</code> pasa un 16:9 a 9:16 (o al revés) rellenando lo que falta, en vez de recortar.</dd></div>
+    <div class="field"><dt>Subir calidad</dt><dd><code>topaz_video</code> o <code>video_upscale</code> cuando el plano ya está aprobado. Nunca antes.</dd></div>
+    <div class="field"><dt>Montar</dt><dd>Los planos se unen en tu editor, o en el Editing Room de Higgsfield. Rótulos y subtítulos, con HyperFrames o Remotion si los haces con Claude.</dd></div>
+    <div class="field"><dt>Sonido</dt><dd>Lo que más delata un vídeo de IA es el silencio de fondo. Añade ambiente y efectos: Higgsfield tiene librería de efectos y generación de música con ElevenLabs Music.</dd></div>
+  </dl>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="claude">
+  <p class="phase">Atajo</p>
+  <h2>Todo desde Claude</h2>
+  <hr class="rule">
+
+  <p>Con el conector de Higgsfield enchufado en Claude, la cadena entera se lanza desde el chat: sube archivos, genera, espera y te enseña el resultado. Claude elige el modelo de la tabla del paso 3 según lo que le pidas y te dice cuántos créditos va a costar antes de gastar.</p>
+
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre><span class="c"># Un plano completo en un solo mensaje</span>
+Tengo dos archivos: <span class="k">referencia.mp4</span> (yo diciendo la frase, plano medio,
+vertical) y <span class="k">personaje.png</span> (la imagen del personaje).
+
+1. Súbelos a Higgsfield.
+2. Haz que el personaje repita mi movimiento con Kling 3.0 Motion
+   Control, fondo de la imagen, en 720p.
+3. Cambia la voz del resultado por mi voz guardada <span class="k">"Jaime"</span>.
+4. Enséñamelo y dime cuánto ha costado. Si te lo apruebo, lo
+   rehaces en 1080p.
+
+Antes de cada generación, dime el coste estimado y espera mi OK.</pre>
+  </div>
+
+  <div class="note">
+    <span class="note-title">El conector no ve tus adjuntos del chat</span>
+    <p>Higgsfield es un servicio aparte: si arrastras el vídeo al chat de Claude, el conector no siempre lo puede leer. Cuando no puede, te abre su propio botón de subida. Súbelo ahí y sigue.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="chuleta">
+  <p class="phase">Referencia rápida</p>
+  <h2>La chuleta</h2>
+  <hr class="rule">
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Modelo</th><th>Duración</th><th>Referencias que acepta</th></tr></thead>
+      <tbody>
+        <tr><td>Kling 3.0 Motion Control</td><td>La del vídeo</td><td>1 imagen + 1 vídeo · sin prompt · 720p / 1080p</td></tr>
+        <tr><td>Genjutsu</td><td>La del vídeo</td><td>1–49 imágenes + 1 vídeo</td></tr>
+        <tr><td>Genjutsu Lite</td><td>Hasta 15 s</td><td>1–10 imágenes + 1 vídeo</td></tr>
+        <tr><td>Seedance 2.5</td><td>4–30 s</td><td>Hasta 30 imágenes, 10 vídeos y audio · 480p a 4K</td></tr>
+        <tr><td>Seedance 2.0</td><td>4–15 s</td><td>Hasta 9 imágenes, 3 vídeos de 2–15 s, 3 audios</td></tr>
+        <tr><td>Cinema Studio 4.0</td><td>4–30 s</td><td>Como Seedance 2.5, con controles de cine</td></tr>
+        <tr><td>Kling 4.0</td><td>3–30 s</td><td>Hasta 10 imágenes; en edición, el vídeo base y hasta 4 más</td></tr>
+        <tr><td>MiniMax H3</td><td>4–15 s</td><td>Hasta 9 imágenes, 3 vídeos y 3 audios</td></tr>
+        <tr><td>Sync Lipsync 3</td><td>La del vídeo</td><td>1 vídeo + 1 audio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="linea">
+  <p class="phase">Límites</p>
+  <h2>La línea que no se cruza</h2>
+  <hr class="rule">
+
+  <div class="warn">
+    <span class="warn-title">Voces y caras, solo con permiso</span>
+    <p>Clona tu voz, o la de alguien que te ha dado permiso por escrito. Lo mismo con las caras. Poner en boca de una persona real algo que no ha dicho es suplantación, aunque sea «de broma», y las condiciones de Higgsfield y de ElevenLabs lo prohíben.</p>
+  </div>
+
+  <ul>
+    <li><strong>Referencias ajenas:</strong> usar un clip para copiar un movimiento de cámara es técnica; reproducir una escena reconocible con sus personajes es copia.</li>
+    <li><strong>Etiqueta el contenido:</strong> Instagram, TikTok y YouTube piden marcar el contenido generado con IA cuando es realista. Márcalo.</li>
+    <li><strong>Menores, nunca</strong>, ni como referencia ni como personaje.</li>
+  </ul>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="fallos">
+  <p class="phase">Cuando algo sale mal</p>
+  <h2>Fallos y arreglos</h2>
+  <hr class="rule">
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Síntoma</th><th>Qué pasa</th><th>Arreglo</th></tr></thead>
+      <tbody>
+        <tr><td>La cara cambia a mitad del clip</td><td>La imagen del personaje y la referencia tienen encuadres muy distintos</td><td>Iguala el encuadre de la imagen al primer fotograma de la referencia</td></tr>
+        <tr><td>Brazos que se doblan raro o manos de más</td><td>La referencia tiene el cuerpo tapado o saliendo de cuadro</td><td>Regraba con el cuerpo entero visible y sin cruzar brazos delante del torso</td></tr>
+        <tr><td>Sale el maniquí gris en el resultado</td><td>En Motion Control, fondo del vídeo; en Seedance, el prompt no dice que ignore el render</td><td>Fondo de la imagen, o añade «ignore its gray mannequin, set and lighting»</td></tr>
+        <tr><td>La cámara no hace lo que la referencia</td><td>El prompt describe otra cámara y compite con el vídeo</td><td>Quita del prompt todo lo que hable de cámara</td></tr>
+        <tr><td>Los labios van desfasados</td><td>El audio es más largo o más corto que el clip</td><td>Ajusta la duración del clip a la del audio, o pasa por Sync Lipsync 3</td></tr>
+        <tr><td>La voz clonada suena a robot</td><td>Audio de muestra con ruido, o leído sin intención</td><td>Regraba la muestra hablando natural, y baja la estabilidad en Eleven v4</td></tr>
+        <tr><td>El personaje se desliza sin pisar el suelo</td><td>En el render 3D los pies no tocaban el suelo</td><td>Pídele a Claude que compruebe el contacto con el suelo y vuelva a renderizar</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Verificado contra el catálogo de modelos de Higgsfield, sus flujos de 3D Jutsu y use Blender, su centro de ayuda, la documentación de Remotion, HyperFrames, mcp-for-blender y ElevenLabs · diciembre de 2026.<br>
+  Nota de vigencia: Higgsfield añade y renombra modelos cada pocas semanas. Si un nombre no aparece, busca su sucesor en la misma familia (Kling, Seedance, Eleven).
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>

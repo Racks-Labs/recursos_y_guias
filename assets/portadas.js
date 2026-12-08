@@ -1520,6 +1520,71 @@
     c.fillStyle = T.fondo; c.fillRect(lx - lw * 0.06, ly + lh * 0.30, lw * 0.12, lh * 0.40);
   };
 
+  /* --- Vídeo con referencia: el maniquí que tú mueves, el plano que sale,
+         la trayectoria de cámara que se copia y la voz que se le pone ---- */
+  GRAFICOS.calco = function (c, X, Y, S, U) {
+    var fw = S * 0.34, fh = S * 0.52, fy = Y + S * 0.26;
+    var ax = X + S * 0.04, bx = X + S * 0.62;
+
+    /* la trayectoria de cámara, de un plano a otro, con la cámara al final */
+    trazo(c, U, 0.11);
+    c.setLineDash([U * 0.34, U * 0.28]);
+    c.beginPath();
+    c.moveTo(ax + fw * 0.5, fy - S * 0.04);
+    c.quadraticCurveTo(X + S * 0.50, Y - S * 0.02, bx + fw * 0.5, fy - S * 0.07);
+    c.stroke();
+    c.setLineDash([]);
+    var kx = bx + fw * 0.5 - S * 0.06, ky = fy - S * 0.15;
+    caja(c, kx, ky, S * 0.10, S * 0.075, ACENTO);
+    poli(c, [[kx + S * 0.10, ky + S * 0.0375], [kx + S * 0.15, ky + S * 0.005],
+             [kx + S * 0.15, ky + S * 0.07]], true);
+    c.fillStyle = ACENTO; c.fill();
+
+    /* el plano de referencia: un maniquí de palos, en discontinuo */
+    trazo(c, U, 0.11);
+    c.setLineDash([U * 0.34, U * 0.28]);
+    caja(c, ax, fy, fw, fh);
+    c.setLineDash([]);
+    function figura(x0, relleno) {
+      var cx = x0 + fw * 0.5, hy = fy + fh * 0.22, r = fw * 0.10;
+      trazo(c, U, relleno ? 0.16 : 0.12);
+      c.beginPath(); c.arc(cx, hy, r, 0, Math.PI * 2);
+      if (relleno) { c.fillStyle = ACENTO; c.fill(); } else c.stroke();
+      var cadera = fy + fh * 0.62;
+      c.beginPath();
+      c.moveTo(cx, hy + r); c.lineTo(cx, cadera);                       /* tronco */
+      c.moveTo(cx, hy + r * 2.0); c.lineTo(cx - fw * 0.22, hy + r * 0.6); /* brazo arriba */
+      c.moveTo(cx, hy + r * 2.0); c.lineTo(cx + fw * 0.20, hy + r * 3.6); /* brazo abajo */
+      c.moveTo(cx, cadera); c.lineTo(cx - fw * 0.16, fy + fh * 0.92);     /* piernas */
+      c.moveTo(cx, cadera); c.lineTo(cx + fw * 0.18, fy + fh * 0.90);
+      c.stroke();
+    }
+    figura(ax, false);
+
+    /* la flecha: la referencia entra, el plano de IA sale */
+    trazo(c, U, 0.13);
+    var my = fy + fh * 0.5, x1 = ax + fw + S * 0.04, x2 = bx - S * 0.04;
+    c.beginPath(); c.moveTo(x1, my); c.lineTo(x2, my); c.stroke();
+    poli(c, [[x2 - S * 0.04, my - S * 0.04], [x2, my], [x2 - S * 0.04, my + S * 0.04]]);
+    c.stroke();
+
+    /* el plano final: mismo gesto, ya con cuerpo */
+    c.fillStyle = conAlfa(ACENTO, 0.16);
+    c.fillRect(bx, fy, fw, fh);
+    trazo(c, U, 0.13);
+    caja(c, bx, fy, fw, fh);
+    figura(bx, true);
+
+    /* la voz: una onda bajo el plano final */
+    c.fillStyle = ACENTO;
+    var alturas = [0.3, 0.7, 0.45, 1, 0.6, 0.85, 0.35, 0.65, 0.25];
+    var bw = fw / (alturas.length * 1.7), wy = fy + fh + S * 0.12;
+    alturas.forEach(function (h, i) {
+      var hh = S * 0.10 * h;
+      c.fillRect(bx + i * bw * 1.7 + bw * 0.35, wy - hh / 2, bw, hh);
+    });
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

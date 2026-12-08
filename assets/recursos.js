@@ -31,7 +31,7 @@
                 'ugc' | 'guiones' | 'fotos' | 'metodo' | 'loops' | 'rodaje' | 'radar' |
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
-                'instagram'; la ilustración,
+                'instagram' | 'calco'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -41,6 +41,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'video-ia-con-referencia',
+    titulo: 'Vídeos con IA donde tú decides cada plano',
+    kicker: 'Guía · Higgsfield',
+    resumen: 'La cadena completa para dirigir un vídeo hecho con IA: un vídeo de referencia grabado con el móvil o animado en 3D por Claude, el modelo de Higgsfield que copia el cuerpo y el que copia la cámara, y tu voz clonada con Eleven v4 para que el personaje diga exactamente tu texto.',
+    etiquetas: ['Higgsfield', 'Vídeo IA', 'Blender', 'ElevenLabs'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'Vídeos con IA',
+      resto: 'donde tú decides cada plano',
+      grafico: 'calco',
+      color: '#468af6',
+      promesa: 'TÚ PONES *EL MOVIMIENTO Y LA VOZ*\nLA IA PONE *TODO LO DEMÁS*'
+    }
+  },
   {
     slug: 'skill-instagram-agentes',
     titulo: 'Cinco agentes que te llevan el Instagram',
