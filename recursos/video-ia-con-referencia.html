@@ -33,6 +33,32 @@
 <main class="shell" id="contenido">
 <div class="wrap">
 
+<!-- ══════════════════════════════════════════════════════════════════
+     ANTES Y DESPUÉS · los dos clips son reales: la previs salió de
+     3D Jutsu y el final de Seedance 2.5 con esa previs como referencia.
+     ══════════════════════════════════════════════════════════════════ -->
+
+<div class="video-block">
+  <p class="label">Antes y después · el mismo plano</p>
+
+  <div class="antes-despues">
+    <figure>
+      <video src="media/video-ia-con-referencia/antes.mp4" poster="media/video-ia-con-referencia/antes.jpg"
+             autoplay muted loop playsinline preload="metadata"
+             aria-label="Antes: un maniquí gris camina por un pasillo vacío, se para, gira la cabeza y señala, mientras la cámara retrocede y luego se acerca"></video>
+      <figcaption><strong>Antes</strong> · referencia animada en 3D por Claude</figcaption>
+    </figure>
+    <figure class="despues">
+      <video src="media/video-ia-con-referencia/despues.mp4" poster="media/video-ia-con-referencia/despues.jpg"
+             autoplay muted loop playsinline preload="metadata"
+             aria-label="Después: el mismo plano generado con IA, con un hombre real en el pasillo de una nave espacial"></video>
+      <figcaption><strong>Después</strong> · Seedance 2.5 con esa referencia</figcaption>
+    </figure>
+  </div>
+
+  <p class="video-foot">Los dos clips son reales y salen de esta misma guía. El de la izquierda lo montó Claude en <a href="https://higgsfield.ai/3d-jutsu">3D Jutsu</a> con la plantilla del <a href="#tres-d">paso 1</a>, sin gastar créditos. El de la derecha es Seedance 2.5 con ese vídeo, una imagen del personaje y la plantilla 01 de los <a href="#prompts">prompts</a>. 6 segundos a 720p, unos 43 créditos en total.</p>
+</div>
+
 <header class="masthead">
   <p class="eyebrow">Guía · Vídeo con IA dirigido</p>
   <h1>Tú pones el movimiento.<br>La IA pone <em>todo lo demás</em>.</h1>
@@ -54,6 +80,7 @@
       <li><a href="#chuleta">La chuleta</a></li>
       <li><a href="#linea">La línea que no se cruza</a></li>
       <li><a href="#fallos">Fallos y arreglos</a></li>
+      <li><a href="#enlaces">Todos los enlaces</a></li>
     </ol>
   </nav>
 </header>
@@ -176,11 +203,11 @@
     <table>
       <thead><tr><th>Herramienta</th><th>Qué es</th><th>Para la referencia</th></tr></thead>
       <tbody>
-        <tr><td><strong>Higgsfield 3D Jutsu</strong></td><td>Blender en la nube de Higgsfield, manejado por Claude con su conector. Nada que instalar</td><td><strong>La mejor opción.</strong> Escena, maniquí, cámara y render a MP4, y gratis mientras construyes</td></tr>
-        <tr><td><strong>Higgsfield use Blender</strong></td><td>Lo mismo, pero con el Blender de tu ordenador</td><td>Si ya trabajas en Blender y quieres los <code>.blend</code> en local</td></tr>
-        <tr><td><strong>Blender MCP</strong></td><td>Conector abierto de la comunidad que une Claude con Blender (ahora se publica como <code>mcp-for-blender</code>)</td><td>Alternativa sin Higgsfield, también en local</td></tr>
-        <tr><td><strong>Remotion</strong></td><td>Vídeo programado en React. Tiene skills oficiales para Claude Code</td><td>Para motion graphics, textos y datos. Puede hacer 3D con Three.js, pero es más trabajo</td></tr>
-        <tr><td><strong>HyperFrames</strong></td><td>Vídeo hecho en HTML, de HeyGen. Tiene skills para Claude Code</td><td>Para rótulos, subtítulos y gráficos sobre el vídeo final. No para la referencia</td></tr>
+        <tr><td><strong><a href="https://higgsfield.ai/3d-jutsu">Higgsfield 3D Jutsu</a></strong></td><td>Blender en la nube de Higgsfield, manejado por Claude con su conector. Nada que instalar</td><td><strong>La mejor opción.</strong> Escena, maniquí, cámara y render a MP4, y gratis mientras construyes</td></tr>
+        <tr><td><strong><a href="https://www.npmjs.com/package/fnf-blender-mcp">Higgsfield use Blender</a></strong></td><td>Lo mismo, pero con el Blender de tu ordenador</td><td>Si ya trabajas en Blender y quieres los <code>.blend</code> en local</td></tr>
+        <tr><td><strong><a href="https://github.com/ahujasid/blender-mcp">Blender MCP</a></strong></td><td>Conector abierto de la comunidad que une Claude con Blender (ahora se publica como <code>mcp-for-blender</code>)</td><td>Alternativa sin Higgsfield, también en local</td></tr>
+        <tr><td><strong><a href="https://www.remotion.dev/docs/agents/skills">Remotion</a></strong></td><td>Vídeo programado en React. Tiene skills oficiales para Claude Code</td><td>Para motion graphics, textos y datos. Puede hacer 3D con Three.js, pero es más trabajo</td></tr>
+        <tr><td><strong><a href="https://hyperframes.heygen.com/">HyperFrames</a></strong></td><td>Vídeo hecho en HTML, de HeyGen. Tiene skills para Claude Code</td><td>Para rótulos, subtítulos y gráficos sobre el vídeo final. No para la referencia</td></tr>
       </tbody>
     </table>
   </div>
@@ -283,7 +310,7 @@ npx skills add heygen-com/hyperframes</pre>
 
   <div class="note">
     <span class="note-title">Si el personaje eres tú</span>
-    <p>Higgsfield deja entrenar un personaje propio con tus fotos (Soul ID) para que la cara se mantenga entre imágenes. Con eso generas tu imagen de partida en cada escenario y la llevas al motor.</p>
+    <p>Higgsfield deja entrenar un personaje propio con tus fotos (<a href="https://higgsfield.ai/character">Soul ID</a>) para que la cara se mantenga entre imágenes. Con eso generas tu imagen de partida en cada escenario y la llevas al motor.</p>
   </div>
 </section>
 
@@ -300,11 +327,11 @@ npx skills add heygen-com/hyperframes</pre>
     <table>
       <thead><tr><th>Quieres…</th><th>Modelo</th><th>Cómo funciona</th></tr></thead>
       <tbody>
-        <tr><td>Que el personaje haga <strong>exactamente</strong> lo que hace la referencia (baile, gesto, actuación)</td><td><code>kling3_0</code> Motion Control · Kling 3.0</td><td>Una imagen del personaje + el vídeo. Lo dirige el vídeo, no el texto. Copia el movimiento del cuerpo y el de cámara. 720p o 1080p</td></tr>
-        <tr><td>Lo mismo, pero con <strong>varios personajes</strong> a la vez</td><td><code>hf_mult_motion_control</code> · Genjutsu</td><td>De 1 a 49 imágenes de sujetos + un vídeo que manda el movimiento. La versión Lite llega a 15 s y 10 imágenes</td></tr>
-        <tr><td>Copiar <strong>la cámara y la puesta en escena</strong>, con libertad de estilo, decorado y acción</td><td><code>seedance_2_5</code> · Seedance 2.5, modo <code>omni_reference</code></td><td>Hasta 10 vídeos y 30 imágenes de referencia + prompt. De 4 a 30 s, hasta 4K, con audio nativo</td></tr>
-        <tr><td>Lo anterior con <strong>control de cine</strong>: lente, luz, ritmo, género, época, color</td><td><code>cinematic_studio_video_4_0</code> · Cinema Studio 4.0</td><td>Los mismos modos que Seedance 2.5 y controles de dirección encima</td></tr>
-        <tr><td>Animar <strong>un boceto</strong> siguiendo el tiempo de un vídeo</td><td><code>draw_to_video</code> · Draw to Video</td><td>El vídeo marca movimiento y ritmo; el dibujo, lo que se ve</td></tr>
+        <tr><td>Que el personaje haga <strong>exactamente</strong> lo que hace la referencia (baile, gesto, actuación)</td><td><code>kling3_0</code> <a href="https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling">Motion Control · Kling 3.0</a></td><td>Una imagen del personaje + el vídeo. Lo dirige el vídeo, no el texto. Copia el movimiento del cuerpo y el de cámara. 720p o 1080p</td></tr>
+        <tr><td>Lo mismo, pero con <strong>varios personajes</strong> a la vez</td><td><code>hf_mult_motion_control</code> · <a href="https://higgsfield.ai/genjutsu">Genjutsu</a></td><td>De 1 a 49 imágenes de sujetos + un vídeo que manda el movimiento. La versión Lite llega a 15 s y 10 imágenes</td></tr>
+        <tr><td>Copiar <strong>la cámara y la puesta en escena</strong>, con libertad de estilo, decorado y acción</td><td><code>seedance_2_5</code> · <a href="https://higgsfield.ai/seedance">Seedance 2.5</a>, modo <code>omni_reference</code></td><td>Hasta 10 vídeos y 30 imágenes de referencia + prompt. De 4 a 30 s, hasta 4K, con audio nativo</td></tr>
+        <tr><td>Lo anterior con <strong>control de cine</strong>: lente, luz, ritmo, género, época, color</td><td><code>cinematic_studio_video_4_0</code> · <a href="https://higgsfield.ai/creator-hub/help-center/tools/how-do-i-use-cinema-studio">Cinema Studio 4.0</a></td><td>Los mismos modos que Seedance 2.5 y controles de dirección encima</td></tr>
+        <tr><td>Animar <strong>un boceto</strong> siguiendo el tiempo de un vídeo</td><td><code>draw_to_video</code> · <a href="https://higgsfield.ai/draw">Draw to Video</a></td><td>El vídeo marca movimiento y ritmo; el dibujo, lo que se ve</td></tr>
         <tr><td><strong>Cambiar una cosa</strong> de un vídeo ya hecho (una prenda, un objeto, una persona)</td><td><code>hf_mult_replace_object</code> · Genjutsu, o <code>seedance_2_5</code> en modo <code>video_edit</code></td><td>El vídeo se mantiene; cambia lo que señalas</td></tr>
         <tr><td><strong>Alargar</strong> un plano que se queda corto</td><td><code>seedance_2_5</code> en modo <code>video_extension</code></td><td>Continúa el vídeo hacia delante o hacia atrás</td></tr>
       </tbody>
@@ -416,7 +443,7 @@ Medium close-up, shallow depth of field, no music, no subtitles.</pre>
     <span class="step-num">01</span>
     <h3>Crea la voz dentro de Higgsfield</h3>
     <div class="step-body">
-      <p>En Higgsfield, <strong>Crear voz</strong>: le pones nombre y grabas en el momento o subes un audio. La voz queda guardada en tu espacio de trabajo como un elemento de referencia, y desde ahí la puedes usar con todos sus modelos de voz.</p>
+      <p>En Higgsfield, <strong><a href="https://higgsfield.ai/voice-cloning">Crear voz</a></strong>: le pones nombre y grabas en el momento o subes un audio. La voz queda guardada en tu espacio de trabajo como un elemento de referencia, y desde ahí la puedes usar con todos sus modelos de voz.</p>
       <dl>
         <div class="field"><dt>El audio</dt><dd>Tú solo, sin música ni eco, en una habitación con muebles. Un móvil cerca de la boca vale.</dd></div>
         <div class="field"><dt>Cómo hablar</dt><dd>Como vas a querer que hable el personaje. Si grabas leyendo plano, la voz clonada sale plana.</dd></div>
@@ -490,7 +517,7 @@ Medium close-up, shallow depth of field, no music, no subtitles.</pre>
     <h3>B · Sincronizar labios después</h3>
     <p>Si el clip ya está hecho y te gusta, pásalo por <code>sync_so</code> · <strong>Sync Lipsync 3</strong> con el audio. Rehace solo la boca. Si hablan varias personas, se le indica qué cara habla en cada tramo para que no mueva los labios del que no toca.</p>
     <p class="flow">clip + audio → Sync Lipsync 3 → clip hablado</p>
-    <p>En la web está dentro de Lipsync Studio, junto a otros como Kling Lipsync, Higgsfield Speak 2.0 o InfiniteTalk. Si uno deja la boca blanda, prueba otro con el mismo audio.</p>
+    <p>En la web está dentro de <a href="https://higgsfield.ai/lipsync-studio">Lipsync Studio</a>, junto a otros como Kling Lipsync, Higgsfield Speak 2.0 o InfiniteTalk. Si uno deja la boca blanda, prueba otro con el mismo audio.</p>
   </div>
 
   <div class="fork">
@@ -503,8 +530,8 @@ Medium close-up, shallow depth of field, no music, no subtitles.</pre>
   <dl>
     <div class="field"><dt>Reencuadrar</dt><dd><code>reframe</code> pasa un 16:9 a 9:16 (o al revés) rellenando lo que falta, en vez de recortar.</dd></div>
     <div class="field"><dt>Subir calidad</dt><dd><code>topaz_video</code> o <code>video_upscale</code> cuando el plano ya está aprobado. Nunca antes.</dd></div>
-    <div class="field"><dt>Montar</dt><dd>Los planos se unen en tu editor, o en el Editing Room de Higgsfield. Rótulos y subtítulos, con HyperFrames o Remotion si los haces con Claude.</dd></div>
-    <div class="field"><dt>Sonido</dt><dd>Lo que más delata un vídeo de IA es el silencio de fondo. Añade ambiente y efectos: Higgsfield tiene librería de efectos y generación de música con ElevenLabs Music.</dd></div>
+    <div class="field"><dt>Montar</dt><dd>Los planos se unen en tu editor, o en el <a href="https://higgsfield.ai/editing-room">Editing Room</a> de Higgsfield. Rótulos y subtítulos, con <a href="https://hyperframes.heygen.com/">HyperFrames</a> o <a href="https://www.remotion.dev/docs/agents/skills">Remotion</a> si los haces con Claude.</dd></div>
+    <div class="field"><dt>Sonido</dt><dd>Lo que más delata un vídeo de IA es el silencio de fondo. Añade ambiente y efectos: Higgsfield tiene librería de efectos y generación de música con ElevenLabs Music en <a href="https://higgsfield.ai/audio">Higgsfield Audio</a>.</dd></div>
   </dl>
 </section>
 
@@ -515,7 +542,7 @@ Medium close-up, shallow depth of field, no music, no subtitles.</pre>
   <h2>Todo desde Claude</h2>
   <hr class="rule">
 
-  <p>Con el conector de Higgsfield enchufado en Claude, la cadena entera se lanza desde el chat: sube archivos, genera, espera y te enseña el resultado. Claude elige el modelo de la tabla del paso 3 según lo que le pidas y te dice cuántos créditos va a costar antes de gastar.</p>
+  <p>Con el <a href="https://higgsfield.ai/mcp">conector de Higgsfield</a> enchufado en Claude, la cadena entera se lanza desde el chat: sube archivos, genera, espera y te enseña el resultado. Claude elige el modelo de la tabla del paso 3 según lo que le pidas y te dice cuántos créditos va a costar antes de gastar.</p>
 
   <div class="code">
     <button class="copy" type="button">Copiar</button>
@@ -601,6 +628,62 @@ Antes de cada generación, dime el coste estimado y espera mi OK.</pre>
         <tr><td>Los labios van desfasados</td><td>El audio es más largo o más corto que el clip</td><td>Ajusta la duración del clip a la del audio, o pasa por Sync Lipsync 3</td></tr>
         <tr><td>La voz clonada suena a robot</td><td>Audio de muestra con ruido, o leído sin intención</td><td>Regraba la muestra hablando natural, y baja la estabilidad en Eleven v4</td></tr>
         <tr><td>El personaje se desliza sin pisar el suelo</td><td>En el render 3D los pies no tocaban el suelo</td><td>Pídele a Claude que compruebe el contacto con el suelo y vuelva a renderizar</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<section id="enlaces">
+  <p class="phase">Para tener a mano</p>
+  <h2>Todos los enlaces</h2>
+  <hr class="rule">
+
+  <h3>Higgsfield</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sección</th><th>Para qué en esta guía</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://higgsfield.ai/mcp">Conector MCP</a></td><td>Enchufar Higgsfield a Claude y lanzarlo todo desde el chat</td></tr>
+        <tr><td><a href="https://higgsfield.ai/3d-jutsu">3D Jutsu</a></td><td>La escena 3D de referencia, en la nube y gratis mientras construyes</td></tr>
+        <tr><td><a href="https://higgsfield.ai/character">Personajes · Soul ID</a></td><td>Entrenar tu propia cara para el personaje</td></tr>
+        <tr><td><a href="https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling">Motion Control con Kling</a></td><td>Calcar el movimiento del cuerpo. Guía oficial con los requisitos</td></tr>
+        <tr><td><a href="https://higgsfield.ai/genjutsu">Genjutsu</a></td><td>Transferir movimiento a varios personajes, o cambiar un objeto del vídeo</td></tr>
+        <tr><td><a href="https://higgsfield.ai/seedance">Seedance</a> · <a href="https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-seedance">guía oficial</a></td><td>Copiar cámara y puesta en escena con vídeo de referencia</td></tr>
+        <tr><td><a href="https://higgsfield.ai/creator-hub/help-center/tools/how-do-i-use-cinema-studio">Cinema Studio</a></td><td>Lo mismo, con controles de lente, luz y género</td></tr>
+        <tr><td><a href="https://higgsfield.ai/draw">Draw to Video</a></td><td>Animar un boceto con flechas e indicaciones</td></tr>
+        <tr><td><a href="https://higgsfield.ai/apps/recast">Recast</a></td><td>Cambiar el personaje de un vídeo que ya existe</td></tr>
+        <tr><td><a href="https://higgsfield.ai/voice-cloning">Clonar voz</a></td><td>Crear tu voz con una grabación corta</td></tr>
+        <tr><td><a href="https://higgsfield.ai/audio">Audio</a></td><td>Generar el diálogo con Eleven v4 y la música</td></tr>
+        <tr><td><a href="https://higgsfield.ai/lipsync-studio">Lipsync Studio</a></td><td>Sincronizar los labios con el audio</td></tr>
+        <tr><td><a href="https://higgsfield.ai/editing-room">Editing Room</a></td><td>Montar los planos dentro de Higgsfield</td></tr>
+        <tr><td><a href="https://higgsfield.ai/ai-video-upscaler">Video Upscaler</a></td><td>Subir la calidad del plano aprobado</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3D, skills y conectores para Claude</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Herramienta</th><th>Enlaces</th></tr></thead>
+      <tbody>
+        <tr><td>Higgsfield use Blender</td><td><a href="https://www.npmjs.com/package/fnf-blender-mcp">Paquete fnf-blender-mcp</a>. Se instala escribiendo <code>/use-blender</code> en Claude Code con el conector de Higgsfield</td></tr>
+        <tr><td>Blender MCP · mcp-for-blender</td><td><a href="https://github.com/ahujasid/blender-mcp">Repositorio en GitHub</a> · <a href="https://www.blender.org/download/">Descargar Blender</a></td></tr>
+        <tr><td>Remotion</td><td><a href="https://www.remotion.dev/docs/agents/skills">Skills para agentes</a> · <a href="https://github.com/remotion-dev/skills">Repositorio de las skills</a> · <a href="https://www.remotion.dev/docs/three">3D con @remotion/three</a></td></tr>
+        <tr><td>HyperFrames</td><td><a href="https://hyperframes.heygen.com/">Web y documentación</a> · <a href="https://github.com/heygen-com/hyperframes">Repositorio en GitHub</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>ElevenLabs</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Página</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning">Clonado de voz</a></td><td>Instant y Professional Voice Cloning, cuánto audio pide cada uno</td></tr>
+        <tr><td><a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices">Buenas prácticas de texto a voz</a></td><td>Las etiquetas de interpretación, pausas y énfasis</td></tr>
+        <tr><td><a href="https://elevenlabs.io/pricing">Precios</a></td><td>Qué plan incluye cada tipo de clon</td></tr>
       </tbody>
     </table>
   </div>
