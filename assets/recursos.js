@@ -31,7 +31,7 @@
                 'ugc' | 'guiones' | 'fotos' | 'metodo' | 'loops' | 'rodaje' | 'radar' |
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
-                'instagram' | 'calco'; la ilustración,
+                'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -41,6 +41,78 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'clientes-automatizaciones-locales',
+    titulo: 'Tus 3 primeros clientes de automatización a 1.000 € al mes',
+    kicker: 'Guía · Negocios locales',
+    resumen: 'El paso a paso para vender automatizaciones a negocios de tu zona: montar en n8n una que apunta solas las facturas del correo en una hoja de cálculo, sacar con Claude los correos de los negocios desde Google Maps, la plantilla de correo para ofrecerla y cómo cobrar instalación más cuota mensual.',
+    etiquetas: ['n8n', 'Claude', 'Google Maps', 'Clientes'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'Tus 3 primeros clientes',
+      resto: 'de automatización a 1.000 € al mes',
+      grafico: 'cuotas',
+      color: '#10b77f',
+      promesa: 'LA AUTOMATIZACIÓN, *LA LISTA Y EL CORREO*\nY CÓMO COBRAR *CADA MES*'
+    }
+  },
+  {
+    slug: 'cinco-niveles-ia',
+    titulo: 'Sube del nivel 1 al 5 con la IA',
+    kicker: 'Guía · Los 5 niveles',
+    resumen: 'Los cinco niveles de uso de la IA con el mismo ejemplo, los correos: el prompt en cinco partes, la plantilla de n8n que contesta correos con tus documentos de Drive, el agente de Telegram que manda correos por audio y cómo conectar Claude de escritorio a n8n para que te monte los flujos.',
+    etiquetas: ['Prompts', 'n8n', 'Telegram', 'Claude'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'Sube del nivel 1 al 5',
+      resto: 'con la IA',
+      grafico: 'niveles',
+      color: '#9a72f8',
+      promesa: 'EL PROMPT, *LAS PLANTILLAS DE N8N*\nY CLAUDE *MONTÁNDOTE LOS FLUJOS*'
+    }
+  },
+  {
+    slug: 'cuatro-proyectos-claude',
+    titulo: '4 proyectos con Claude para cobrar a pymes',
+    kicker: 'Setup · Agent operator',
+    resumen: 'La configuración completa de los cuatro proyectos con los que se empieza a cobrar por instalar IA en pymes: el agente de presupuestos que saca el PDF, la app interna publicada en Cloudflare con su subdominio, la web del negocio rehecha con su antes y después, y el agente con memoria que aprende cada semana.',
+    etiquetas: ['Claude Code', 'Cloudflare', 'Hermes', 'Pymes'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Setup:',
+      destacado: '4 proyectos con Claude',
+      resto: 'para cobrar a pymes',
+      grafico: 'cuatro',
+      color: '#f5911a',
+      promesa: 'LAS CARPETAS, *LOS ARCHIVOS*\nY LAS *ÓRDENES EXACTAS*'
+    }
+  },
+  {
+    slug: 'modelo-chino-enhancor',
+    titulo: 'Fotos realistas en 2K con el modelo chino que compite con Nano Banana',
+    kicker: 'Guía rápida · Imagen',
+    resumen: 'El enlace directo al modelo dentro de Enhancor, cómo generar en 2K y cómo pasar la imagen por el Crisp Upscaler. Tres pasos y un prompt de ejemplo.',
+    etiquetas: ['Enhancor', 'Z-Image', 'Imagen IA', 'Upscaler'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía rápida:',
+      destacado: 'Fotos realistas en 2K',
+      resto: 'con el modelo chino que compite con Nano Banana',
+      grafico: 'ampliar',
+      color: '#fbba23',
+      promesa: 'EL ENLACE DIRECTO, *EL 2K*\nY *EL UPSCALER*'
+    }
+  },
   {
     slug: 'video-ia-con-referencia',
     titulo: 'Vídeos con IA donde tú decides cada plano',

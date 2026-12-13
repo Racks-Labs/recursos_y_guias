@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sube del nivel 1 al 5 con la IA · Recursos Racks Academy</title>
+<meta name="description" content="Los cinco niveles de IA paso a paso: el prompt en cinco partes, la plantilla de n8n que contesta correos con tus documentos de Drive, el agente de Telegram que manda correos por audio y cómo conectar Claude de escritorio para que te monte los flujos.">
+<meta property="og:title" content="Sube del nivel 1 al 5 con la IA">
+<meta property="og:description" content="Los cinco niveles de IA paso a paso: el prompt en cinco partes, la plantilla de n8n que contesta correos con tus documentos de Drive, el agente de Telegram que manda correos por audio y cómo conectar Claude de escritorio para que te monte los flujos.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="cinco-niveles-ia">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Los 5 niveles de IA</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Guía · Los 5 niveles de IA</p>
+  <h1>¿En qué <em>nivel</em><br>estás tú?</h1>
+  <p class="standfirst">Del «contéstame este correo» a que la IA te monte sola las herramientas. Los cinco niveles con el mismo ejemplo, los correos, y lo que necesitas para subir cada escalón: el prompt, las plantillas de n8n y la conexión con Claude.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#nivel1">Nivel 1</a> · le pides y copias</li>
+      <li><a href="#nivel2">Nivel 2</a> · el prompt en cinco partes</li>
+      <li><a href="#nivel3">Nivel 3</a> · los correos se contestan solos</li>
+      <li><a href="#nivel4">Nivel 4</a> · un agente al que le hablas por Telegram</li>
+      <li><a href="#nivel5">Nivel 5</a> · Claude te monta los flujos</li>
+    </ol>
+  </nav>
+</header>
+
+<section id="nivel1">
+  <p class="phase">Nivel 1</p>
+  <h2>Le pides y copias</h2>
+  <hr class="rule">
+
+  <p>Te llega un correo, le dices a ChatGPT o a Claude que lo conteste, copias la respuesta, la pegas y la envías. Funciona, pero la respuesta suena a cualquiera y el trabajo de ir y venir lo sigues haciendo tú.</p>
+  <p class="flow">correo → [ chat ] → copiar → pegar → enviar</p>
+  <p>Casi todo el mundo está aquí. Subir al nivel 2 no cuesta dinero ni herramientas: solo pedir mejor.</p>
+</section>
+
+<section id="nivel2">
+  <p class="phase">Nivel 2</p>
+  <h2>El prompt en cinco partes</h2>
+  <hr class="rule">
+
+  <p>Pides lo mismo, pero en cinco partes. La quinta es la que casi nadie usa y la que más mejora el resultado.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Parte</th><th>Qué le das</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Rol</td><td>Quién es: «responsable de atención al cliente de una clínica dental».</td></tr>
+        <tr><td>2 · Contexto</td><td>Para quién trabaja y todo lo que tiene que saber del producto: precios, horarios, condiciones.</td></tr>
+        <tr><td>3 · Tarea</td><td>Qué tiene que hacer exactamente con este correo.</td></tr>
+        <tr><td>4 · Estructura</td><td>Cómo quieres la respuesta: largo, tono, saludo, firma.</td></tr>
+        <tr><td>5 · Qué le falta</td><td>Le pides que te diga qué le falta a tu prompt antes de contestar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Copia la plantilla, rellena lo naranja y guárdala: te sirve para cualquier correo.</p>
+  <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>ROL
+Eres <span class="k">[responsable de atención al cliente]</span> de <span class="k">[nombre del negocio]</span>.
+
+CONTEXTO
+Trabajas para <span class="k">[a qué se dedica el negocio y quién es su cliente]</span>.
+Lo que tienes que saber:
+- Productos o servicios y precios: <span class="k">[…]</span>
+- Horario y forma de contacto: <span class="k">[…]</span>
+- Condiciones (plazos, devoluciones, cancelaciones): <span class="k">[…]</span>
+
+TAREA
+Contesta a este correo: <span class="k">[pega aquí el correo]</span>
+
+ESTRUCTURA
+- Máximo <span class="k">[120]</span> palabras, de <span class="k">[tú]</span>, sin frases hechas.
+- Primero responde a lo que pregunta; después, el siguiente paso.
+- Firma: <span class="k">[nombre y cargo]</span>
+
+ANTES DE CONTESTAR
+Dime qué le falta a este prompt para que la respuesta sea mejor:
+qué dato no te he dado y qué has tenido que suponer. Pregúntamelo
+y espera a que te conteste.</pre>
+      </div>
+  <div class="note">
+    <span class="note-title">Por qué funciona la quinta parte</span>
+    <p>Sin ella, el modelo rellena los huecos con suposiciones y no te avisa. Con ella, te devuelve dos o tres preguntas. Las contestas una vez, las añades al contexto y ese prompt ya no vuelve a fallar por lo mismo.</p>
+  </div>
+</section>
+
+<section id="nivel3">
+  <p class="phase">Nivel 3</p>
+  <h2>Los correos se contestan solos</h2>
+  <hr class="rule">
+
+  <p>Ya no abres el chat para cada correo. Copias en n8n una plantilla que responde correos y le das los documentos de tu negocio. Cada vez que entra un correo, el flujo mira si es una pregunta frecuente y, si lo es, escribe la respuesta con esos documentos y la envía.</p>
+  <p class="flow">correo nuevo → ¿es una pregunta frecuente? → busca en tus documentos → responde</p>
+
+  <div class="mode pick">
+    <h3>La plantilla <span class="tag">gratis</span></h3>
+    <p><a href="https://n8n.io/workflows/9161-automated-customer-support-with-gpt-4-knowledge-base-agent-for-gmail/">Automated customer support with GPT-4 knowledge base agent for Gmail</a>, en la galería oficial de n8n. Clasifica cada correo, ignora los que no son de soporte, busca la respuesta en tu base de conocimiento, etiqueta el correo y contesta.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Sube tus documentos a Google Drive</h3>
+    <div class="step-body">
+      <p>Crea una carpeta y mete lo que usarías tú para contestar: preguntas frecuentes, tarifas, condiciones, horarios. Un documento corto y claro por tema funciona mejor que un PDF de cuarenta páginas.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Copia la plantilla en n8n</h3>
+    <div class="step-body">
+      <p>Abre el enlace de arriba y pulsa <strong>Use for free</strong>. Si no tienes cuenta de n8n, la prueba en la nube no pide tarjeta.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Conecta las cuentas</h3>
+    <div class="step-body">
+      <dl>
+        <div class="field"><dt>Gmail</dt><dd>En los tres nodos de Gmail: el que detecta el correo, el que lo etiqueta y el que responde.</dd></div>
+        <div class="field"><dt>Modelo</dt><dd>Tu clave de OpenAI o de Google Gemini: lee, clasifica y escribe.</dd></div>
+        <div class="field"><dt>Google Drive</dt><dd>La carpeta del paso 1. De ahí se alimenta la base de conocimiento, y se actualiza sola cuando cambias un documento.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">04</span>
+    <h3>Pruébala antes de dejarla sola</h3>
+    <div class="step-body">
+      <p>Mándate diez correos de prueba: cinco preguntas frecuentes y cinco que no lo sean. Comprueba que contesta bien las primeras y no toca las segundas.</p>
+      <div class="caution">
+    <span class="caution-title">La primera semana, en borrador</span>
+    <p>Cambia el último nodo de «responder» a «crear borrador» y revisa tú antes de enviar. Cuando lleves una semana sin corregir nada, vuelve a ponerlo en automático.</p>
+  </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="nivel4">
+  <p class="phase">Nivel 4</p>
+  <h2>Un agente al que le hablas por Telegram</h2>
+  <hr class="rule">
+
+  <p>Ya ni escribes. Le mandas un audio a tu agente: <strong>«Envíale un correo a Jaime y pregúntale a qué hora quiere salir»</strong>. El agente busca a Jaime en tus contactos, escribe el correo, lo envía y te contesta que ya está.</p>
+  <p class="flow">audio en Telegram → transcribe → busca el contacto → escribe y envía → «hecho»</p>
+
+  <div class="mode pick">
+    <h3>La plantilla <span class="tag">gratis</span></h3>
+    <p><a href="https://n8n.io/workflows/15672">Manage email, calendar, tasks and expenses from Telegram with GPT-4o and Google</a>, en la galería oficial de n8n. Un agente que recibe texto o voz por Telegram y reparte el trabajo entre especialistas: correo, calendario, tareas, gastos y contactos.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Crea tu bot de Telegram</h3>
+    <div class="step-body">
+      <p>En Telegram, abre una conversación con <strong>@BotFather</strong>, escribe <code>/newbot</code>, ponle nombre y copia el <strong>token</strong> que te da. Ese token es la llave de tu bot: no lo compartas.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Copia la plantilla y conecta</h3>
+    <div class="step-body">
+      <p>Pulsa <strong>Use for free</strong> y conecta lo que pide. Para mandar correos por audio solo necesitas los tres primeros y los contactos:</p>
+      <dl>
+        <div class="field"><dt>Telegram</dt><dd>El token del paso 1.</dd></div>
+        <div class="field"><dt>OpenAI</dt><dd>Tu clave: transcribe el audio y hace de cerebro.</dd></div>
+        <div class="field"><dt>Gmail</dt><dd>La cuenta desde la que se envían los correos.</dd></div>
+        <div class="field"><dt>Google Contacts</dt><dd>Para que «Jaime» se convierta en una dirección de correo.</dd></div>
+        <div class="field"><dt>Calendar, Tasks, Sheets</dt><dd>Opcionales. Si no los vas a usar, borra esas ramas.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Actívala y mándale un audio</h3>
+    <div class="step-body">
+      <p>Activa el flujo, abre tu bot en Telegram y dile: «Envíale un correo a <em>[alguien de tus contactos]</em> y pregúntale a qué hora quiere quedar».</p>
+      <div class="warn">
+    <span class="warn-title">Este agente envía de verdad</span>
+    <p>La plantilla manda el correo sin pedir confirmación. Empieza probando con tu propia dirección y añade en las instrucciones del agente: «Antes de enviar cualquier correo, enséñame el texto y espera a que te diga que sí».</p>
+  </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="nivel5">
+  <p class="phase">Nivel 5</p>
+  <h2>Claude te monta los flujos</h2>
+  <hr class="rule">
+
+  <p>Aquí ya no montas tú las herramientas: te las monta la IA. Conectas Claude de escritorio a tu n8n y se lo pides tal cual. Claude crea el flujo, lo prueba y va arreglando sus propios errores mientras tú miras.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Activa la conexión en n8n</h3>
+    <div class="step-body">
+      <p>En n8n, abre <strong>Settings → Instance-level MCP</strong> y pulsa <strong>Enable MCP access</strong>. Necesitas ser propietario o administrador de la cuenta, y n8n en la versión 2.18.3 o superior. Viene incluido en todos los planes, también en la edición gratuita.</p>
+      <p>Pulsa <strong>Connect</strong>, quédate en la pestaña <strong>OAuth</strong> y copia la <strong>Server URL</strong>. Acaba en <code>/mcp-server/http</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Añádela en Claude de escritorio</h3>
+    <div class="step-body">
+      <p>En Claude, abre <strong>Settings → Connectors</strong> y pulsa <strong>Add custom connector</strong>:</p>
+      <dl>
+        <div class="field"><dt>Name</dt><dd><code>n8n MCP</code></dd></div>
+        <div class="field"><dt>Remote MCP Server URL</dt><dd>La Server URL que copiaste en el paso 1.</dd></div>
+      </dl>
+      <p>Guarda y, cuando se abra la ventana de n8n, autoriza el acceso.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Pídeselo tal cual</h3>
+    <div class="step-body">
+      <p>En una conversación nueva, con el conector de n8n activado:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Móntame en n8n un flujo que saque los negocios de una búsqueda de
+Google Maps y me guarde la web y el correo de cada uno en un Google
+Sheet.
+
+Antes de darlo por terminado, ejecútalo con una búsqueda de prueba,
+mira si falla algún nodo y arréglalo. Cuando funcione, dime qué
+credenciales tengo que conectar yo.</pre>
+      </div>
+      <p>Claude crea el flujo en tu n8n, lo valida y lo prueba. Las credenciales (Google, la clave del modelo) las conectas tú a mano: Claude ve cuáles existen, pero no puede leerlas.</p>
+      <div class="ok">
+    <span class="ok-title">Cómo saber que ha salido bien</span>
+    <p>El flujo aparece en tu lista de n8n con sus nodos conectados, y al ejecutarlo se rellena la hoja. Si algo falla, pega el error en la conversación: lo corrige sobre el mismo flujo.</p>
+  </div>
+    </div>
+  </div>
+<div class="note">
+    <span class="note-title">Y esto, además, se vende</span>
+    <p>Lo que acabas de montar es justo lo que un negocio local paga por tener. El paso a paso para ofrecerlo está en la guía de <a href="clientes-automatizaciones-locales.html">los tres primeros clientes de automatización</a>.</p>
+  </div>
+</section>
+
+<footer>
+  Verificado contra la galería de plantillas y la documentación de n8n · diciembre de 2026.<br>
+  Las plantillas son de la comunidad de n8n y sus autores las actualizan: revisa qué hace cada nodo antes de conectarla a tu correo real.
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>

@@ -1585,6 +1585,151 @@
     });
   };
 
+  /* --- Clientes de automatización: tres negocios, tres cuotas que caen
+         cada mes en la misma hoja, y el total abajo. --------------------- */
+  GRAFICOS.cuotas = function (c, X, Y, S, U) {
+    var bw = S * 0.24, bh = S * 0.30, gap = S * 0.13, by = Y + S * 0.08;
+    for (var i = 0; i < 3; i++) {
+      var bx = X + S * 0.01 + i * (bw + gap);
+      /* la tienda: toldo y puerta */
+      trazo(c, U, 0.13);
+      caja(c, bx, by + bh * 0.28, bw, bh * 0.72);
+      poli(c, [[bx - bw * 0.08, by + bh * 0.28], [bx + bw * 0.08, by], [bx + bw * 0.92, by], [bx + bw * 1.08, by + bh * 0.28]], true);
+      c.fillStyle = i === 2 ? ACENTO : conAlfa(ACENTO, 0.22); c.fill(); c.stroke();
+      caja(c, bx + bw * 0.36, by + bh * 0.58, bw * 0.28, bh * 0.42, ACENTO);
+      /* la cuota que baja de cada una */
+      var cx = bx + bw / 2, y0 = by + bh + S * 0.03, y1 = Y + S * 0.66;
+      trazo(c, U, 0.11); c.setLineDash([U * 0.3, U * 0.24]);
+      c.beginPath(); c.moveTo(cx, y0); c.lineTo(cx, y1); c.stroke(); c.setLineDash([]);
+      c.fillStyle = ACENTO; c.beginPath(); c.arc(cx, y0 + (y1 - y0) * (0.30 + i * 0.22), S * 0.032, 0, Math.PI * 2); c.fill();
+    }
+    /* la hoja donde cae todo: tres filas, una por cliente, y el total */
+    var hx = X + S * 0.01, hw = S * 0.98, hy = Y + S * 0.66, hh = S * 0.28, fila = hh / 4;
+    trazo(c, U, 0.13); caja(c, hx, hy, hw, hh);
+    for (var k = 1; k < 4; k++) { c.beginPath(); c.moveTo(hx, hy + fila * k); c.lineTo(hx + hw, hy + fila * k); c.stroke(); }
+    for (var r = 0; r < 3; r++) {
+      c.fillStyle = conAlfa(ACENTO, 0.45); c.fillRect(hx + hw * 0.05, hy + fila * r + fila * 0.36, hw * 0.42, fila * 0.28);
+      c.fillStyle = ACENTO; c.fillRect(hx + hw * 0.74, hy + fila * r + fila * 0.36, hw * 0.20, fila * 0.28);
+    }
+    c.fillStyle = ACENTO; c.fillRect(hx, hy + fila * 3, hw, fila);
+  };
+
+  /* --- Los cinco niveles: una escalera de cinco peldaños, cada uno más
+         lleno, y la bandera arriba, en el quinto. ------------------------ */
+  GRAFICOS.niveles = function (c, X, Y, S, U) {
+    var n = 5, pw = S * 0.185, gap = S * 0.018, base = Y + S * 0.94, alto = S * 0.145;
+    for (var i = 0; i < n; i++) {
+      var px = X + S * 0.01 + i * (pw + gap), ph = alto * (i + 1), py = base - ph;
+      if (i === n - 1) caja(c, px, py, pw, ph, ACENTO);
+      else {
+        c.fillStyle = conAlfa(ACENTO, 0.10 + i * 0.09); c.fillRect(px, py, pw, ph);
+        trazo(c, U, 0.13); caja(c, px, py, pw, ph);
+      }
+      /* el número del nivel, en puntos: uno, dos, tres… */
+      c.fillStyle = i === n - 1 ? T.fondo : ACENTO;
+      for (var d = 0; d <= i; d++) {
+        c.beginPath(); c.arc(px + pw * 0.5, base - alto * 0.5 - d * alto * 0.42, S * 0.016, 0, Math.PI * 2); c.fill();
+      }
+    }
+    /* la subida, peldaño a peldaño */
+    trazo(c, U, 0.11); c.setLineDash([U * 0.3, U * 0.24]);
+    c.beginPath();
+    for (var j = 0; j < n - 1; j++) {
+      var cx = X + S * 0.01 + j * (pw + gap) + pw / 2, cy = base - alto * (j + 1) - S * 0.045;
+      if (j === 0) c.moveTo(cx, cy); else c.lineTo(cx, cy);
+    }
+    c.stroke(); c.setLineDash([]);
+    /* la bandera, arriba del todo */
+    var fx = X + S * 0.01 + 4 * (pw + gap) + pw / 2, fy = base - alto * 5;
+    trazo(c, U, 0.13);
+    c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx, fy - S * 0.17); c.stroke();
+    poli(c, [[fx, fy - S * 0.17], [fx - S * 0.11, fy - S * 0.135], [fx, fy - S * 0.10]], true);
+    c.fillStyle = ACENTO; c.fill();
+  };
+
+  /* --- Cuatro proyectos: el presupuesto en PDF, la app, la web antes y
+         después, y el agente con su memoria. Cuatro entregables. --------- */
+  GRAFICOS.cuatro = function (c, X, Y, S, U) {
+    var w = S * 0.46, h = S * 0.44, gx = S * 0.08, gy = S * 0.08;
+    var x1 = X, x2 = X + w + gx, y1 = Y + S * 0.02, y2 = y1 + h + gy;
+    trazo(c, U, 0.13);
+    /* 1 · el presupuesto: una hoja con líneas y el total */
+    var dx = x1 + w * 0.22, dw = w * 0.56;
+    poli(c, [[dx, y1], [dx + dw * 0.72, y1], [dx + dw, y1 + h * 0.20], [dx + dw, y1 + h], [dx, y1 + h]], true); c.stroke();
+    c.fillStyle = conAlfa(ACENTO, 0.45);
+    [0.32, 0.45, 0.58].forEach(function (f) { c.fillRect(dx + dw * 0.14, y1 + h * f, dw * 0.72, h * 0.05); });
+    c.fillStyle = ACENTO; c.fillRect(dx + dw * 0.46, y1 + h * 0.76, dw * 0.40, h * 0.11);
+    /* 2 · la app: una ventana con barra lateral y tarjetas */
+    trazo(c, U, 0.13); caja(c, x2, y1, w, h);
+    c.beginPath(); c.moveTo(x2, y1 + h * 0.16); c.lineTo(x2 + w, y1 + h * 0.16); c.stroke();
+    c.fillStyle = conAlfa(ACENTO, 0.22); c.fillRect(x2, y1 + h * 0.16, w * 0.26, h * 0.84);
+    c.fillStyle = ACENTO; c.fillRect(x2 + w * 0.34, y1 + h * 0.28, w * 0.26, h * 0.26);
+    c.fillStyle = conAlfa(ACENTO, 0.45); c.fillRect(x2 + w * 0.66, y1 + h * 0.28, w * 0.26, h * 0.26);
+    c.fillRect(x2 + w * 0.34, y1 + h * 0.64, w * 0.58, h * 0.07); c.fillRect(x2 + w * 0.34, y1 + h * 0.79, w * 0.38, h * 0.07);
+    /* 3 · la web: dos móviles lado a lado, el viejo en discontinuo */
+    var mw = w * 0.34, mh = h;
+    trazo(c, U, 0.11); c.setLineDash([U * 0.3, U * 0.24]); caja(c, x1 + w * 0.06, y2, mw, mh); c.setLineDash([]);
+    c.fillStyle = conAlfa(ACENTO, 0.25);
+    [0.14, 0.26, 0.38, 0.50].forEach(function (f) { c.fillRect(x1 + w * 0.06 + mw * 0.14, y2 + mh * f, mw * 0.72, mh * 0.045); });
+    trazo(c, U, 0.13); caja(c, x1 + w * 0.60, y2, mw, mh);
+    c.fillStyle = ACENTO; c.fillRect(x1 + w * 0.60 + mw * 0.14, y2 + mh * 0.12, mw * 0.72, mh * 0.30);
+    c.fillStyle = conAlfa(ACENTO, 0.45); c.fillRect(x1 + w * 0.60 + mw * 0.14, y2 + mh * 0.52, mw * 0.72, mh * 0.05);
+    c.fillStyle = ACENTO; c.fillRect(x1 + w * 0.60 + mw * 0.14, y2 + mh * 0.70, mw * 0.46, mh * 0.10);
+    trazo(c, U, 0.11);
+    var ay = y2 + mh * 0.5, a0 = x1 + w * 0.06 + mw + w * 0.035, a1 = x1 + w * 0.60 - w * 0.035;
+    c.beginPath(); c.moveTo(a0, ay); c.lineTo(a1, ay); c.stroke();
+    poli(c, [[a1 - S * 0.025, ay - S * 0.025], [a1, ay], [a1 - S * 0.025, ay + S * 0.025]]); c.stroke();
+    /* 4 · el agente que recuerda: el nodo y sus recuerdos, uno recién guardado */
+    var ox = x2 + w * 0.5, oy = y2 + h * 0.5, R = h * 0.40;
+    [[-0.9, -0.55], [0.9, -0.5], [-0.75, 0.75], [0.85, 0.7], [0, -1]].forEach(function (d, i) {
+      var qx = ox + d[0] * R, qy = oy + d[1] * R;
+      trazo(c, U, 0.10); c.beginPath(); c.moveTo(ox, oy); c.lineTo(qx, qy); c.stroke();
+      c.beginPath(); c.arc(qx, qy, S * 0.030, 0, Math.PI * 2);
+      if (i === 4) { c.fillStyle = ACENTO; c.fill(); } else { c.fillStyle = T.fondo; c.fill(); c.stroke(); }
+    });
+    c.fillStyle = ACENTO; c.beginPath(); c.arc(ox, oy, S * 0.060, 0, Math.PI * 2); c.fill();
+  };
+
+  /* --- Modelo en 2K y upscaler: el retrato pequeño, a bloques, que se
+         amplía a uno grande y limpio. ------------------------------------ */
+  GRAFICOS.ampliar = function (c, X, Y, S, U) {
+    function retrato(x, y, w, h, fino) {
+      c.fillStyle = T.fondo; c.fillRect(x, y, w, h);
+      c.fillStyle = conAlfa(ACENTO, fino ? 0.14 : 0.22); c.fillRect(x, y, w, h);
+      trazo(c, U, fino ? 0.15 : 0.11); caja(c, x, y, w, h);
+      var cx = x + w / 2;
+      c.fillStyle = ACENTO;
+      if (fino) {
+        c.beginPath(); c.arc(cx, y + h * 0.36, w * 0.19, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.moveTo(x + w * 0.14, y + h); c.quadraticCurveTo(cx, y + h * 0.42, x + w * 0.86, y + h); c.closePath(); c.fill();
+      } else {
+        var q = w / 6;   /* la versión pequeña, a bloques */
+        [[2, 1], [3, 1], [2, 2], [3, 2], [2, 3], [3, 3], [1, 4], [2, 4], [3, 4], [4, 4], [1, 5], [2, 5], [3, 5], [4, 5]].forEach(function (p) {
+          c.fillRect(x + p[0] * q, y + h * 0.10 + p[1] * q, q * 0.92, q * 0.92);
+        });
+      }
+    }
+    var sw = S * 0.26, sh = sw * 4 / 3, sx = X + S * 0.02, sy = Y + S * 0.60;
+    var bw = S * 0.54, bh = bw * 4 / 3, bx = X + S * 0.43, by = Y + S * 0.10;
+    /* las guías de ampliación, de esquina a esquina */
+    trazo(c, U, 0.10); c.setLineDash([U * 0.3, U * 0.24]);
+    c.beginPath(); c.moveTo(sx, sy); c.lineTo(bx, by); c.moveTo(sx + sw, sy + sh); c.lineTo(bx + bw, by + bh); c.stroke();
+    c.setLineDash([]);
+    retrato(bx, by, bw, bh, true);
+    retrato(sx, sy, sw, sh, false);
+    /* las marcas de encuadre del grande */
+    trazo(c, U, 0.15);
+    var m = S * 0.05, o = S * 0.03;
+    [[bx - o, by - o, 1, 1], [bx + bw + o, by - o, -1, 1], [bx - o, by + bh + o, 1, -1], [bx + bw + o, by + bh + o, -1, -1]].forEach(function (k) {
+      c.beginPath(); c.moveTo(k[0] + k[2] * m, k[1]); c.lineTo(k[0], k[1]); c.lineTo(k[0], k[1] + k[3] * m); c.stroke();
+    });
+    /* la flecha que sube */
+    var fx = X + S * 0.15, fy = Y + S * 0.50;
+    trazo(c, U, 0.15);
+    c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx, fy - S * 0.26); c.stroke();
+    poli(c, [[fx - S * 0.055, fy - S * 0.20], [fx, fy - S * 0.26], [fx + S * 0.055, fy - S * 0.20]]); c.stroke();
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

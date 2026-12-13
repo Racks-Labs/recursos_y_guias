@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tus 3 primeros clientes de automatización a 1.000 € al mes · Recursos Racks Academy</title>
+<meta name="description" content="Paso a paso para vender automatizaciones a negocios locales: montarla en n8n, sacar con Claude los correos de tu zona desde Google Maps, la plantilla de correo y cómo cobrar instalación más cuota.">
+<meta property="og:title" content="Tus 3 primeros clientes de automatización a 1.000 € al mes">
+<meta property="og:description" content="Paso a paso para vender automatizaciones a negocios locales: montarla en n8n, sacar con Claude los correos de tu zona desde Google Maps, la plantilla de correo y cómo cobrar instalación más cuota.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="clientes-automatizaciones-locales">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Tus 3 primeros clientes</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Guía · Automatizaciones para negocios locales</p>
+  <h1>Tres clientes.<br><em>3.000 €</em> al mes.</h1>
+  <p class="standfirst">Lo que más se vende no es lo más espectacular: son las automatizaciones aburridas. Aquí tienes el paso a paso para montar una en n8n, sacar con Claude los correos de los negocios de tu zona, escribirles y cobrar instalación más cuota mensual.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#cuentas">Las cuentas</a></li>
+      <li><a href="#montar">Monta la automatización en n8n</a> · pasos 1–6</li>
+      <li><a href="#lista">Saca los correos de tu zona con Claude</a> · pasos 7–8</li>
+      <li><a href="#correo">El correo para ofrecerla</a> · pasos 9–10</li>
+      <li><a href="#cobrar">Cómo cobrar: instalación más cuota</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section id="cuentas">
+  <p class="phase">El modelo</p>
+  <h2>Las cuentas</h2>
+  <hr class="rule">
+
+  <p>Con que <strong>tres negocios te paguen 1.000 € al mes</strong>, estás en 3.000 €. No hace falta saber programar ni empezar con dinero: hace falta una automatización que funcione, una lista de negocios y un correo.</p>
+  <p>El ejemplo de toda la guía es el más aburrido y el que mejor se vende: <strong>las facturas que llegan al correo de una clínica se apuntan solas en una hoja de cálculo</strong>. Solo eso se cobra entre 500 y 1.000 €, y sirve igual para un restaurante, un gimnasio o la carnicería de tu barrio.</p>
+  <p class="flow">[ factura en el correo ] → n8n la lee → [ fila nueva en la hoja ]</p>
+  <div class="note">
+    <span class="note-title">Por qué se vende</span>
+    <p>El dueño no compra «inteligencia artificial». Compra dejar de pasar facturas a mano los domingos por la tarde. Cuanto más aburrida es la tarea, más fácil es que te diga que sí.</p>
+  </div>
+</section>
+
+<section id="montar">
+  <p class="phase">Fase 1</p>
+  <h2>Monta la automatización en n8n</h2>
+  <hr class="rule">
+
+  <p>n8n es una herramienta en la que unes bloques como piezas de Lego, sin escribir código. Monta primero la automatización <strong>para ti</strong>, con tu propio correo: es tu demo y lo que vas a enseñar.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Abre una cuenta en n8n</h3>
+    <div class="step-body">
+      <p>En <a href="https://n8n.io">n8n.io</a>, pulsa <strong>Get started</strong>. La prueba de n8n Cloud no pide tarjeta. Después, el plan Starter cuesta 20 € al mes con pago anual (2.500 ejecuciones), de sobra para varios clientes pequeños.</p>
+      <p>Si más adelante quieres no pagar nada, n8n tiene una edición gratuita que instalas en tu propio servidor. Para empezar, usa la nube.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Prepara la hoja de cálculo</h3>
+    <div class="step-body">
+      <p>Crea una hoja en Google Sheets llamada <strong>Facturas</strong> con esta primera fila, tal cual:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Fecha | Proveedor | NIF | Número de factura | Base imponible | IVA | Total | Enlace al PDF</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Primer bloque: el correo que entra</h3>
+    <div class="step-body">
+      <p>Crea un flujo nuevo y añade el nodo <strong>Gmail Trigger</strong>. Conecta la cuenta de Gmail con el botón de Google y rellena:</p>
+      <dl>
+        <div class="field"><dt>Event</dt><dd><strong>Message Received</strong>.</dd></div>
+        <div class="field"><dt>Search</dt><dd><code>has:attachment filename:pdf</code>, para que solo salte con correos que traen un PDF.</dd></div>
+        <div class="field"><dt>Simplify</dt><dd>Desactivado, y en opciones activa <strong>Download Attachments</strong>.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">04</span>
+    <h3>Segundo y tercer bloque: leer la factura</h3>
+    <div class="step-body">
+      <p>Añade <strong>Extract from File</strong> con la operación <strong>Extract from PDF</strong>: saca el texto del adjunto.</p>
+      <p>Después añade <strong>Information Extractor</strong>, conéctale un modelo (Claude u OpenAI, con tu clave) y define los campos que quieres que devuelva: <code>fecha</code>, <code>proveedor</code>, <code>nif</code>, <code>numero_factura</code>, <code>base_imponible</code>, <code>iva</code> y <code>total</code>. En las instrucciones, pega esto:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Eres el administrativo de una empresa española. Del texto de esta
+factura, extrae los campos pedidos.
+
+- Fechas en formato AAAA-MM-DD.
+- Importes como número, con punto decimal y sin el símbolo €.
+- Si un dato no aparece en la factura, déjalo vacío. No lo inventes.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">05</span>
+    <h3>Cuarto bloque: la fila en la hoja</h3>
+    <div class="step-body">
+      <p>Añade <strong>Google Sheets</strong> con la operación <strong>Append Row</strong>, elige la hoja <strong>Facturas</strong> y arrastra cada campo a su columna.</p>
+      <p class="flow">Gmail Trigger → Extract from File → Information Extractor → Google Sheets</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">06</span>
+    <h3>Pruébala con facturas de verdad</h3>
+    <div class="step-body">
+      <p>Reenvíate cinco facturas distintas y pulsa <strong>Execute workflow</strong>. Comprueba fila por fila que el total coincide con el PDF. Cuando salgan las cinco bien, activa el flujo con el interruptor de arriba.</p>
+      <div class="ok">
+    <span class="ok-title">Antes de pasar a la fase 2</span>
+    <p>Graba la pantalla un minuto: llega el correo, aparece la fila. Ese vídeo es lo que va a vender por ti.</p>
+  </div>
+    </div>
+  </div>
+<div class="note">
+    <span class="note-title">¿Prefieres que te la monte Claude?</span>
+    <p>Puedes conectar Claude de escritorio a n8n y pedírselo con una frase. Está explicado en el nivel 5 de la <a href="cinco-niveles-ia.html#nivel5">guía de los cinco niveles de IA</a>.</p>
+  </div>
+</section>
+
+<section id="lista">
+  <p class="phase">Fase 2</p>
+  <h2>Saca los correos de tu zona con Claude</h2>
+  <hr class="rule">
+
+  <div class="step">
+    <span class="step-num">07</span>
+    <h3>Elige un sector y una zona</h3>
+    <div class="step-body">
+      <p>Uno solo: «dentistas de Valladolid», «gestorías de Móstoles». Con un sector, el correo que escribas le sirve a todos y cada caso que cierres te vale de ejemplo para el siguiente.</p>
+      <p>En Google Maps, busca el sector en tu ciudad, centra el mapa y usa <strong>Compartir → Copiar enlace</strong>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">08</span>
+    <h3>Pídele la lista a Claude</h3>
+    <div class="step-body">
+      <p>Abre Claude Code (o Claude de escritorio con el navegador conectado) en una carpeta nueva y pega esto:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>De esta zona de Google Maps <span class="k">[PEGA AQUÍ EL ENLACE]</span> sácame los
+<span class="k">[dentistas]</span> en 10 km a la redonda que sean negocios independientes.
+Nada de cadenas ni franquicias.
+
+De cada uno, entra en su web y busca el correo de contacto que tengan
+publicado. Guárdalo todo en negocios.csv con estas columnas:
+nombre, web, correo, teléfono, dirección y una frase sobre a qué se
+dedican exactamente.
+
+Si un negocio no tiene correo publicado, déjalo vacío. No te lo inventes.</pre>
+      </div>
+      <p>Tarda un rato porque entra web por web. De una ciudad mediana salen entre 30 y 80 negocios con correo.</p>
+      <div class="caution">
+    <span class="caution-title">Dos límites que conviene conocer</span>
+    <p>Extraer listados de Maps de forma masiva choca con las condiciones de Google: para una tanda a mano no pasa nada, pero para volumen usa la API oficial de Places. Y en España la ley (LSSI) exige consentimiento para enviar publicidad por correo: escribe uno a uno, a la dirección pública del negocio, identificándote y ofreciendo no volver a escribir. Nada de envíos masivos.</p>
+  </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="correo">
+  <p class="phase">Fase 3</p>
+  <h2>El correo para ofrecerla</h2>
+  <hr class="rule">
+
+  <div class="step">
+    <span class="step-num">09</span>
+    <h3>Escribe a cada negocio</h3>
+    <div class="step-body">
+      <p>Corto, concreto y con el vídeo. Sin la palabra «IA» en el asunto: el dueño quiere quitarse el papeleo, no comprar tecnología.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Asunto: Las facturas de <span class="k">[nombre del negocio]</span>
+
+Hola, <span class="k">[nombre]</span>:
+
+Soy <span class="k">[tu nombre]</span>, de <span class="k">[tu ciudad]</span>. Monto pequeñas automatizaciones
+para <span class="k">[clínicas dentales]</span>.
+
+Una en concreto: cada factura que os llega al correo se apunta sola en
+una hoja de cálculo, con su fecha, proveedor, base, IVA y total. Nadie
+tiene que abrir el PDF ni copiar nada.
+
+Aquí se ve funcionando en un minuto: <span class="k">[enlace al vídeo]</span>
+
+Si os encaja, os la dejo instalada en una semana. ¿Te viene bien que
+te llame el <span class="k">[martes]</span> y te cuento cómo sería en vuestro caso?
+
+Un saludo,
+<span class="k">[tu nombre]</span> · <span class="k">[tu teléfono]</span>
+
+Si prefieres que no te escriba más, dímelo y no vuelvo a hacerlo.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">10</span>
+    <h3>Haz un único seguimiento</h3>
+    <div class="step-body">
+      <p>A los cuatro días, en el mismo hilo. Uno, no cinco.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Hola, <span class="k">[nombre]</span>:
+
+Te escribí el <span class="k">[día]</span> por lo de apuntar las facturas solas. Por si se
+quedó enterrado: es un minuto de vídeo, <span class="k">[enlace]</span>.
+
+Si ahora no es el momento, sin problema.</pre>
+      </div>
+      <p>De 50 correos bien escritos, lo normal es que contesten entre tres y seis. En la llamada no vendas: pregunta cuántas facturas reciben al mes y quién las pasa ahora. Con esa cifra, el precio se explica solo.</p>
+    </div>
+  </div>
+
+</section>
+
+<section id="cobrar">
+  <p class="phase">Fase 4</p>
+  <h2>Cómo cobrar: instalación más cuota</h2>
+  <hr class="rule">
+
+  <p>Se cobra en dos partes. La instalación paga tu trabajo de montarla; la cuota paga que siga funcionando y es lo que convierte un encargo suelto en ingreso todos los meses.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Concepto</th><th>Cuánto</th><th>Qué incluye</th></tr></thead>
+      <tbody>
+        <tr><td>Instalación</td><td>500–1.000 €, pago único</td><td>Montarla con sus cuentas, probarla con sus facturas reales y enseñar a usarla a quien lleve la administración.</td></tr>
+        <tr><td>Cuota mensual</td><td>Desde 100 € al mes</td><td>El coste de n8n y del modelo, vigilar que no falle, arreglarla cuando Google o el proveedor cambian algo y pequeños ajustes.</td></tr>
+        <tr><td>Cada automatización extra</td><td>Nueva instalación y la cuota sube</td><td>Recordatorios de cita, respuestas a preguntas frecuentes, presupuestos, reseñas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Los <strong>1.000 € al mes por cliente</strong> no salen de una sola automatización: salen de un cliente que empezó con las facturas, vio que funcionaba y te ha encargado tres o cuatro más. Por eso la primera tiene que ser pequeña y salir perfecta.</p>
+
+  <div class="mode pick">
+    <h3>Cobra la mitad antes de empezar <span class="tag">siempre</span></h3>
+    <p>50 % de la instalación al aceptar y 50 % el día que queda funcionando. La cuota, por domiciliación o suscripción con tarjeta (Stripe), el día 1 de cada mes. Nunca «ya me pagas cuando puedas».</p>
+  </div>
+  <div class="mode">
+    <h3>Ponlo por escrito</h3>
+    <p>Una página: qué hace la automatización, qué no hace, precio, cuota y que cualquiera de los dos puede cancelar con un mes de aviso. Como vas a ver sus facturas, añade un acuerdo de tratamiento de datos: una gestoría te lo prepara por poco.</p>
+  </div>
+  <div class="warn">
+    <span class="warn-title">Las cuentas son del cliente</span>
+    <p>El Gmail, la hoja y la clave del modelo tienen que estar a nombre del negocio, no al tuyo. Si un día dejáis de trabajar juntos, él se queda con sus datos y tú no cargas con sus costes.</p>
+  </div>
+</section>
+
+<footer>
+  Verificado contra n8n Cloud y su página de precios · diciembre de 2026.<br>
+  Los nombres de los nodos y los precios de n8n cambian: si no te coincide algo, busca el nodo por su función. Las cifras de ingresos son orientativas, no una garantía.
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>

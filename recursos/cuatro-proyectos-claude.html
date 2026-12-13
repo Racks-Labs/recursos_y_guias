@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>4 proyectos con Claude para cobrar a pymes · Recursos Racks Academy</title>
+<meta name="description" content="La configuración completa de cuatro proyectos para empezar como agent operator: agente de presupuestos con PDF, app interna publicada en Cloudflare con subdominio, la web del negocio rehecha y un agente con memoria.">
+<meta property="og:title" content="4 proyectos con Claude para cobrar a pymes">
+<meta property="og:description" content="La configuración completa de cuatro proyectos para empezar como agent operator: agente de presupuestos con PDF, app interna publicada en Cloudflare con subdominio, la web del negocio rehecha y un agente con memoria.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="cuatro-proyectos-claude">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">4 proyectos con Claude</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Setup · Agent operator</p>
+  <h1>Cuatro proyectos<br>para <em>vender</em>.</h1>
+  <p class="standfirst">La configuración completa de los cuatro proyectos con los que se empieza a cobrar por instalar IA en pymes: el agente de presupuestos, la app interna publicada con su subdominio, la web del negocio rehecha y el agente que recuerda. Con las carpetas, los archivos y las órdenes exactas.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#antes">Lo que necesitas instalado</a></li>
+      <li><a href="#presupuestos">Proyecto 1 · Agente de presupuestos con PDF</a></li>
+      <li><a href="#app">Proyecto 2 · La app interna, publicada en Cloudflare</a></li>
+      <li><a href="#web">Proyecto 3 · La web del negocio, rehecha</a></li>
+      <li><a href="#memoria">Proyecto 4 · El agente que recuerda y aprende</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section id="antes">
+  <p class="phase">Antes de empezar</p>
+  <h2>Lo que necesitas instalado</h2>
+  <hr class="rule">
+
+  <p>Los tres primeros proyectos se hacen con <strong>Claude Code</strong>: el Claude que trabaja dentro de una carpeta de tu ordenador, crea archivos y ejecuta órdenes. El cuarto, con un agente que se queda encendido.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Qué</th><th>Para qué</th><th>Coste</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td>Los proyectos 1, 2 y 3. Viene en la app de escritorio de Claude, pestaña <strong>Code</strong>.</td><td>Plan Pro de Claude</td></tr>
+        <tr><td>Cuenta de Cloudflare</td><td>Publicar la app y las webs con su dirección propia.</td><td>Gratis</td></tr>
+        <tr><td>Un dominio</td><td>Para los subdominios de cada cliente: <code>cliente.tudominio.com</code>.</td><td>Unos 10 € al año</td></tr>
+        <tr><td>Hermes</td><td>El agente con memoria del proyecto 4.</td><td>Gratis, de código abierto</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Si nunca has abierto Claude Code, empieza por la <a href="agentes-ia.html">guía de agentes de IA desde cero</a>: son diez minutos.</p>
+  <div class="note">
+    <span class="note-title">Una carpeta por cliente</span>
+    <p>Cada proyecto vive en su carpeta, con un archivo <code>CLAUDE.md</code> dentro. Ese archivo es lo que Claude lee siempre antes de trabajar: ahí van las reglas del negocio. Es toda la «configuración» que hay.</p>
+  </div>
+</section>
+
+<section id="presupuestos">
+  <p class="phase">Proyecto 1</p>
+  <h2>Agente de presupuestos con PDF</h2>
+  <hr class="rule">
+
+  <p>Un agente que recibe la petición del cliente y las tarifas de la empresa, aplica los extras, calcula el margen, saca el presupuesto en PDF y, si le falta un dato, lo pide en vez de inventárselo.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Monta la carpeta</h3>
+    <div class="step-body">
+      <p>Crea una carpeta con el nombre del cliente y esta estructura:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>presupuestos-cliente/
+├── CLAUDE.md          las reglas (paso 2)
+├── tarifas.csv        concepto, unidad, precio de coste, precio de venta
+├── extras.md          desplazamiento, urgencia, festivos, mínimos
+├── plantilla.md       cómo es un presupuesto de esta empresa
+├── peticiones/        cada petición que llega, en un archivo
+└── presupuestos/      los PDF que salen</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Escribe las reglas en CLAUDE.md</h3>
+    <div class="step-body">
+      <p>Copia esto y adapta lo naranja con el dueño delante. Las dos últimas reglas son las que hacen que se pueda vender.</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre># Agente de presupuestos de <span class="k">[nombre de la empresa]</span>
+
+Haces presupuestos para <span class="k">[a qué se dedica la empresa]</span>.
+
+## Cómo se calcula
+1. Lee la petición y busca cada concepto en tarifas.csv.
+2. Aplica los extras de extras.md que correspondan.
+3. Calcula el margen: (venta - coste) / venta. Si queda por debajo
+   del <span class="k">[25 %]</span>, avísame antes de generar nada.
+4. IVA del <span class="k">[21 %]</span>, desglosado.
+
+## Cómo se entrega
+- PDF en presupuestos/, con el formato de plantilla.md.
+- Nombre del archivo: AAAA-MM-DD-cliente.pdf
+- Validez: <span class="k">[30 días]</span>. Forma de pago: <span class="k">[50 % al aceptar]</span>.
+
+## Lo que nunca haces
+- No inventas precios. Si un concepto no está en tarifas.csv, paras
+  y me preguntas.
+- No supones medidas, cantidades ni fechas. Si falta un dato para
+  cerrar el presupuesto, me lo pides.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>La orden de cada día</h3>
+    <div class="step-body">
+      <p>Guarda la petición del cliente en <code>peticiones/</code> y escribe una sola orden:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Con esta petición y mis tarifas, saca el presupuesto con extras y
+margen, y dime qué dato te ha faltado para cerrarlo.</pre>
+      </div>
+      <div class="ok">
+    <span class="ok-title">Qué recibes</span>
+    <p>El presupuesto en PDF en su carpeta, el margen que deja y, si falta algo, la pregunta concreta: «no sé los metros del pasillo». Lo contestas y lo cierra.</p>
+  </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="app">
+  <p class="phase">Proyecto 2</p>
+  <h2>La app interna, publicada en Cloudflare</h2>
+  <hr class="rule">
+
+  <p>Una aplicación a medida con los datos y el proceso de la empresa: el control de obras, las reservas, el stock. Se puede entregar en dos semanas y el cliente puede hacer sus propios retoques.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Reúne el contexto</h3>
+    <div class="step-body">
+      <p>En una carpeta nueva, mete lo que ya usa la empresa: sus hojas de cálculo exportadas, un ejemplo de cada documento y unas notas de cómo trabajan hoy. No lo ordenes; eso lo hace Claude.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Pídele la app</h3>
+    <div class="step-body">
+      
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Con el contexto y los datos de esta empresa, créame una app interna
+a medida.
+
+Antes de construir nada, hazme las preguntas que necesites sobre quién
+la va a usar, qué hacen cada día y qué tiene que poder cambiar el
+cliente sin llamarme.</pre>
+      </div>
+      <p>Claude te hace unas preguntas, recoge el contexto y construye. Contesta con el dueño delante si puedes: lo que él diga en esos diez minutos vale más que cualquier documento.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Deja una zona que el cliente pueda tocar</h3>
+    <div class="step-body">
+      
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Añade una pantalla de ajustes donde el cliente pueda cambiar él solo
+los textos, las categorías y los precios, sin tocar código. Todo lo
+que se cambie ahí se guarda y se ve al momento.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">04</span>
+    <h3>Publícala con su propia dirección</h3>
+    <div class="step-body">
+      <p>Con el dominio ya en tu cuenta de Cloudflare, publicar es una frase:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Publica esta web en Cloudflare Pages como proyecto propio y conéctala
+al subdominio <span class="k">[cliente.tudominio.com]</span>.
+
+Cuando esté publicada, ábrela en un móvil y comprueba que carga en
+menos de dos segundos. Si no, dime qué pesa y arréglalo.</pre>
+      </div>
+      <p>Claude usa la herramienta oficial de Cloudflare (<code>wrangler</code>). La primera vez te pide iniciar sesión en el navegador; las siguientes publicaciones salen en un minuto.</p>
+      <div class="caution">
+    <span class="caution-title">Si la app guarda datos de clientes</span>
+    <p>Pídele que le ponga acceso con usuario y contraseña antes de publicarla. Una dirección pública sin clave la puede abrir cualquiera que tenga el enlace.</p>
+  </div>
+    </div>
+  </div>
+<p>El recorrido completo, de la idea a la app, está en la <a href="apps-claude.html">guía de apps con Claude</a>.</p>
+</section>
+
+<section id="web">
+  <p class="phase">Proyecto 3</p>
+  <h2>La web del negocio, rehecha</h2>
+  <hr class="rule">
+
+  <p>La misma web, con sus datos originales, pero modernizada. Es el proyecto más fácil de vender porque el cliente lo ve antes de pagar.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Reconstrúyela</h3>
+    <div class="step-body">
+      
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Esta es la web actual de un negocio: <span class="k">[URL]</span>
+
+Reconstrúyela con sus mismos datos (textos, servicios, teléfono,
+dirección, horario y fotos) pero modernizada. Cuatro condiciones:
+1. Que cargue rápido.
+2. Que se vea bien en el móvil.
+3. Mejor SEO: títulos, descripciones y datos del negocio local.
+4. Sin los fallos de la web vieja. Dime cuáles has encontrado.
+
+No inventes servicios, precios ni opiniones que no estén en la original.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Genera el antes y después</h3>
+    <div class="step-body">
+      
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Genera antes-despues.png: dos capturas a 390×844 lado a lado, la web
+original con la etiqueta «Now» y la nueva con «Proposed».</pre>
+      </div>
+      <p>390×844 es la pantalla de un móvil. El dueño va a abrir tu mensaje en el suyo, así que es ahí donde tiene que verse la diferencia.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Mándaselo en el seguimiento</h3>
+    <div class="step-body">
+      <p>Publica la versión nueva como en el proyecto 2 y envíale la imagen con el enlace. El cliente ve el cambio; no solo se lo prometes.</p>
+      <p>Cómo encontrar a esos negocios y qué escribirles está en la guía de <a href="clonar-web-negocio.html">Claude y Google Maps</a>.</p>
+    </div>
+  </div>
+
+</section>
+
+<section id="memoria">
+  <p class="phase">Proyecto 4</p>
+  <h2>El agente que recuerda y aprende</h2>
+  <hr class="rule">
+
+  <p>Un agente con un rol definido y una memoria. Cada semana repasa las conversaciones, las contrasta con lo que ya sabía y consolida lo aprendido. Así se adapta a cómo trabaja la empresa cada vez que lo usan.</p>
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Instala un agente que se quede encendido</h3>
+    <div class="step-body">
+      <p>Claude Code se cierra cuando cierras la ventana. Para esto necesitas un agente que viva en un servidor y al que el cliente le hable por Telegram o WhatsApp. Usa <strong>Hermes</strong>: es gratuito y trae memoria de serie. La instalación está en la <a href="hermes.html">guía de Hermes</a>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Dale un rol</h3>
+    <div class="step-body">
+      <p>En el archivo <code>SOUL.md</code> de Hermes, que define quién es el agente:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Eres el asistente de administración de <span class="k">[nombre de la empresa]</span>.
+
+Te ocupas de: <span class="k">[presupuestos, seguimiento de clientes y agenda]</span>.
+No te ocupas de: <span class="k">[contabilidad ni nada que mueva dinero]</span>.
+
+Hablas como habla el equipo: <span class="k">[directo, de tú, sin tecnicismos]</span>.
+Cuando no sabes algo de la empresa, lo preguntas y lo guardas en tu
+memoria para la próxima vez.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Programa el repaso semanal</h3>
+    <div class="step-body">
+      <p>Pídeselo al propio agente, una vez:</p>
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Programa una tarea para cada domingo a las 22:00.
+
+Repasa las conversaciones de la semana. Busca preferencias de la
+empresa, correcciones que te hayan hecho y datos que te faltaron.
+Contrástalo con lo que ya tienes en tu memoria: actualiza lo que ha
+cambiado, borra lo que ya no vale y guarda lo nuevo, resumido.
+
+Cuando termines, mándame por aquí las tres cosas más importantes que
+has aprendido esta semana.</pre>
+      </div>
+      <p>La memoria de Hermes es corta a propósito (unos 2.200 caracteres): por eso el repaso tiene que resumir y limpiar, no solo añadir.</p>
+      <div class="note">
+    <span class="note-title">Si tu agente ya trae «Dreaming»</span>
+    <p>Algunos agentes, como OpenClaw, incluyen esta consolidación de serie con ese nombre: revisan los registros, puntúan lo que merece guardarse y lo pasan a la memoria de largo plazo. Si usas uno de ellos, actívala y sáltate este paso.</p>
+  </div>
+    </div>
+  </div>
+<div class="ok">
+    <span class="ok-title">Cómo se nota</span>
+    <p>A la tercera semana el agente ya no pregunta el margen mínimo, sabe que al dueño le gustan los presupuestos en una página y que los viernes no se llama a clientes. Eso es lo que el cliente paga cada mes.</p>
+  </div>
+</section>
+
+<footer>
+  Verificado contra Claude Code, Cloudflare Pages y Hermes · diciembre de 2026.<br>
+  Los precios y los nombres de los menús cambian con el tiempo; las órdenes funcionan igual aunque cambie la herramienta.
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>
