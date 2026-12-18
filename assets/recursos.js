@@ -31,7 +31,8 @@
                 'ugc' | 'guiones' | 'fotos' | 'metodo' | 'loops' | 'rodaje' | 'radar' |
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
-                'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar'; la ilustración,
+                'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar' |
+                'youtube'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -41,6 +42,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'skill-youtube-agentes',
+    titulo: 'Cinco agentes que te llevan el canal de YouTube',
+    kicker: 'Skill · YouTube',
+    resumen: 'Skill para Claude, Hermes u OpenClaw con cinco agentes que te escriben el título de cada vídeo con la miniatura pensada, contestan tus comentarios, revisan tu canal, te planifican la semana y convierten los vídeos que mejor funcionan en tu nicho en guiones nuevos. Con la conexión oficial a la API de YouTube paso a paso: pegas el enlace, conectas tu canal y sin dar tu contraseña.',
+    etiquetas: ['Claude', 'Skills', 'YouTube', 'API de Google'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Skill:',
+      destacado: 'Cinco agentes',
+      resto: 'que te llevan el canal de YouTube',
+      grafico: 'youtube',
+      color: '#f5911a',
+      promesa: 'PEGAS EL ENLACE, *CONECTAS TU CANAL*\nY TE ESCRIBE *EL PRÓXIMO GUION*'
+    }
+  },
   {
     slug: 'clientes-automatizaciones-locales',
     titulo: 'Tus 3 primeros clientes de automatización a 1.000 € al mes',

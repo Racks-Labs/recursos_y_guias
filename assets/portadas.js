@@ -1730,6 +1730,50 @@
     poli(c, [[fx - S * 0.055, fy - S * 0.20], [fx, fy - S * 0.26], [fx + S * 0.055, fy - S * 0.20]]); c.stroke();
   };
 
+  /* --- YouTube: tu canal arriba, los cinco agentes debajo ---------------
+     El reproductor con su botón y su barra es el canal. De él cuelgan los
+     cinco agentes en fila; el quinto, lleno, es el de los vídeos virales:
+     lleva encima las barras que suben. */
+  GRAFICOS.youtube = function (c, X, Y, S, U) {
+    var pw = S * 0.74, ph = pw * 9 / 16, px = X + (S - pw) / 2, py = Y + S * 0.05;
+    c.fillStyle = conAlfa(ACENTO, 0.14); c.fillRect(px, py, pw, ph);
+    trazo(c, U, 0.14); caja(c, px, py, pw, ph);
+    /* el botón */
+    var cx = px + pw / 2, cy = py + ph * 0.44, t = S * 0.075;
+    poli(c, [[cx - t * 0.75, cy - t], [cx + t, cy], [cx - t * 0.75, cy + t]], true);
+    c.fillStyle = ACENTO; c.fill();
+    /* la barra de progreso */
+    var by = py + ph * 0.86, bx = px + pw * 0.07, bw = pw * 0.86;
+    c.fillStyle = conAlfa(ACENTO, 0.30); c.fillRect(bx, by, bw, S * 0.014);
+    c.fillStyle = ACENTO; c.fillRect(bx, by, bw * 0.42, S * 0.014);
+    c.beginPath(); c.arc(bx + bw * 0.42, by + S * 0.007, S * 0.018, 0, Math.PI * 2); c.fill();
+    /* el reparto: un tronco y cinco ramas */
+    var ty = py + ph, ry = Y + S * 0.62, ay = Y + S * 0.70, aw = S * 0.14, ah = S * 0.14;
+    var hueco = (S - aw * 5) / 4;
+    trazo(c, U, 0.11);
+    c.beginPath(); c.moveTo(cx, ty); c.lineTo(cx, ry);
+    c.moveTo(X + aw / 2, ry); c.lineTo(X + S - aw / 2, ry); c.stroke();
+    for (var k = 0; k < 5; k++) {
+      var ax = X + k * (aw + hueco);
+      trazo(c, U, 0.11);
+      c.beginPath(); c.moveTo(ax + aw / 2, ry); c.lineTo(ax + aw / 2, ay); c.stroke();
+      if (k === 4) {
+        caja(c, ax, ay, aw, ah, ACENTO);
+        /* dentro, las barras que suben */
+        c.fillStyle = T.fondo;
+        for (var j = 0; j < 3; j++) {
+          var bh = ah * (0.22 + j * 0.20);
+          c.fillRect(ax + aw * (0.20 + j * 0.23), ay + ah * 0.82 - bh, aw * 0.15, bh);
+        }
+      } else {
+        trazo(c, U, 0.13); caja(c, ax, ay, aw, ah);
+        c.fillStyle = ACENTO;
+        c.fillRect(ax + aw * 0.20, ay + ah * 0.34, aw * 0.60, ah * 0.11);
+        c.fillRect(ax + aw * 0.20, ay + ah * 0.58, aw * 0.36, ah * 0.11);
+      }
+    }
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

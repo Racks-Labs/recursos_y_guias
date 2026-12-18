@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cinco agentes que te llevan el canal de YouTube · Recursos Racks Academy</title>
+<meta name="description" content="Skill gratuita con cinco agentes que llevan tu canal de YouTube por la API oficial de Google: títulos con la miniatura pensada, comentarios, revisión del canal, plan semanal y vídeos virales del nicho convertidos en guiones. Con la guía completa para conectar Claude, Hermes u OpenClaw sin dar tu contraseña.">
+<meta property="og:title" content="Cinco agentes que te llevan el canal de YouTube">
+<meta property="og:description" content="La skill y la conexión oficial con Google, paso a paso, para que tu agente lleve tu canal de YouTube.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="skill-youtube-agentes">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Cinco agentes para tu canal de YouTube</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Skill · YouTube · API oficial de Google</p>
+  <h1>Tu canal de YouTube, llevado<br>por <em>cinco agentes</em>.</h1>
+  <p class="standfirst">Una skill con cinco agentes: uno te escribe el título de cada vídeo con la miniatura ya pensada, otro contesta tus comentarios, otro revisa tu canal para que quien entre se suscriba, otro te planifica la semana y el quinto convierte los vídeos que mejor funcionan en tu nicho en guiones nuevos. Y la guía para conectarla a tu canal por la API oficial de Google, sin dar tu contraseña. Verificado contra la documentación de YouTube en diciembre de 2026.</p>
+
+  <nav class="toc">
+    <p>Recorrido</p>
+    <ol>
+      <li><a href="#que-hace">Qué hace cada agente (y qué no)</a></li>
+      <li><a href="#seguro">Por qué es seguro para tu canal</a></li>
+      <li><a href="#antes">Antes de empezar</a></li>
+      <li><a href="#instalar">Instalar la skill: pega el enlace</a> · paso 1</li>
+      <li><a href="#google">La conexión oficial con Google</a> · pasos 2–6</li>
+      <li><a href="#conectar">Conectar tu canal</a> · pasos 7–8</li>
+      <li><a href="#usar">Usar los cinco agentes</a></li>
+      <li><a href="#cuota">La cuota diaria</a></li>
+      <li><a href="#negocios">Montárselo a un negocio</a></li>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="launch">
+  <p class="launch-label">YouTube · cinco agentes</p>
+  <p>Pega esto en Claude Code, Hermes u OpenClaw. Instala la skill y te guía para conectar tu canal:</p>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Instala esta skill y ayúdame a conectar mi canal de YouTube:
+https://racks-labs.github.io/recursos_y_guias/recursos/skills/youtube-agentes.zip
+
+Descárgala, descomprímela en tu carpeta de skills y sigue su apartado «Conexión» conmigo, paso a paso.</pre>
+  </div>
+  <p class="launch-label">Descarga</p>
+  <div class="chips">
+    <a class="btn btn--primary" href="skills/youtube-agentes.zip" download="youtube-agentes.zip">Descargar skill (.zip)</a>
+    <a class="btn" href="skills/youtube-agentes/SKILL.md" download="SKILL.md">Solo el SKILL.md</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     1 · QUÉ HACE
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="que-hace">
+  <p class="phase">Punto de partida</p>
+  <h2>Qué hace cada agente (y qué no)</h2>
+  <hr class="rule">
+
+  <p>La skill le enseña a tu agente cinco trabajos distintos sobre tu canal. Todos leen tus datos reales por la API: tus vídeos, sus visualizaciones, tus comentarios y tu público. Ninguno se inventa una cifra, y ninguno cambia nada en tu canal sin que le digas «sí».</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Agente</th><th>Qué te da</th><th>Qué puede dejar hecho en el canal</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Títulos</td><td>Cinco títulos para cada vídeo, cada uno con su miniatura pensada (qué se ve y qué texto lleva), aprendiendo de los que mejor te han funcionado</td><td>Cambiar el título y subir la miniatura que le pases</td></tr>
+        <tr><td>2 · Comentarios</td><td>Los comentarios sin responder, clasificados y con la respuesta escrita con tu forma de hablar</td><td>Publicar las respuestas que apruebes y retener el spam</td></tr>
+        <tr><td>3 · Canal</td><td>Cinco cambios concretos en nombre, descripción, tráiler y portada para que quien entre se suscriba, con el texto ya escrito</td><td>Cambiar la descripción del canal</td></tr>
+        <tr><td>4 · Plan semanal</td><td>Qué subir, qué día, a qué hora y para quién, sacado de tu histórico y de la edad, el sexo y el país de tu público</td><td>Programar un vídeo que hayas subido en privado</td></tr>
+        <tr><td>5 · Vídeos virales</td><td>Los vídeos que más destacan en tu nicho, por qué han funcionado (el título, el hook y cómo lo cuentan) y un guion nuevo con tu forma de hablar</td><td>Nada: sólo lee y escribe el guion</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caution">
+    <span class="caution-title">Lo que la API oficial no deja hacer, y por eso la skill tampoco</span>
+    <p>Leer los subtítulos o el audio de vídeos que no son tuyos, ver las impresiones y el porcentaje de clics de tus miniaturas (eso sigue sólo en YouTube Studio) y cambiar el banner o la foto. Para el agente 5 eso significa que <strong>la transcripción de los vídeos de referencia se la das tú</strong>: él encuentra cuáles han destacado y te los analiza, y tú copias la transcripción desde YouTube en dos clics (<a href="#usar">más abajo</a>). El archivo de vídeo lo sigues subiendo tú en Studio; el agente se encarga de lo que lo rodea.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     2 · SEGURO
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="seguro">
+  <p class="phase">Lo que te preocupa</p>
+  <h2>Por qué es seguro para tu canal</h2>
+  <hr class="rule">
+
+  <p>Lo que pone en riesgo un canal no es «usar IA». Es dar tu contraseña a una herramienta, instalar extensiones que actúan por ti a escondidas o meter bots que comentan en masa. Aquí no pasa nada de eso:</p>
+
+  <ul class="lead-list">
+    <li><strong>Es la puerta que Google ha construido para esto.</strong> La YouTube Data API y la YouTube Analytics API existen para que las herramientas lean y gestionen un canal con permiso de su dueño. Son las mismas que usan las herramientas grandes de creadores.</li>
+    <li><strong>Tu contraseña no sale de Google.</strong> Inicias sesión en la pantalla de Google, aceptas dos permisos concretos y Google le da a tu agente una llave que sólo abre eso y que puedes retirar cuando quieras.</li>
+    <li><strong>La app es tuya.</strong> No dependes de un intermediario que guarde tu acceso en su servidor. La creas tú en tu cuenta de Google Cloud, gratis, y la llave se queda en tu ordenador.</li>
+    <li><strong>Los permisos son dos, y están acotados.</strong> Gestionar tu canal (leer, comentarios, títulos, descripciones) y ver tus estadísticas. No incluye nada de ingresos ni de monetización, y la skill no trae ninguna orden para borrar vídeos, listas o comentarios.</li>
+    <li><strong>Los límites los pone Google.</strong> Una cuota diaria corta antes de que nadie se pase (<a href="#cuota">ver abajo</a>), y la skill añade los suyos: respuestas en tandas de 20 y nada sale sin tu «sí».</li>
+  </ul>
+
+  <div class="note">
+    <span class="note-title">Dicho con precisión</span>
+    <p>Usar la API oficial cumple las condiciones de YouTube; eso no te protege de lo que publiques. Cincuenta respuestas idénticas en un minuto son spam con cualquier herramienta. Por eso la skill escribe cada respuesta distinta y espera tu confirmación.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     3 · ANTES
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="antes">
+  <p class="phase">Requisitos</p>
+  <h2>Antes de empezar</h2>
+  <hr class="rule">
+
+  <dl>
+    <div class="field"><dt>Un canal de YouTube</dt><dd>El tuyo, con la cuenta de Google que lo gestiona como propietaria. Da igual el tamaño; con menos de diez vídeos los agentes 1 y 4 tienen poco histórico del que aprender y te lo dirán.</dd></div>
+    <div class="field"><dt>Un agente que ejecute comandos</dt><dd><strong>Claude Code</strong>, <strong>Claude Desktop</strong> (con Cowork), <strong>Hermes</strong> u <strong>OpenClaw</strong>. Los cuatro pueden lanzar las llamadas a la API desde tu ordenador o tu servidor. En el chat web de claude.ai lo normal es que no: su entorno de código tiene la red limitada.</dd></div>
+    <div class="field"><dt>Python 3</dt><dd>El programa de conexión que trae la skill lo usa, sin instalar nada más. En Mac y Linux suele venir ya; si falta, tu agente te lo instala cuando se lo pidas.</dd></div>
+    <div class="field"><dt>Quince minutos, una sola vez</dt><dd>Diez para la parte de Google Cloud y cinco para conectar. Es gratis: no hay que poner tarjeta ni activar facturación.</dd></div>
+    <div class="field"><dt>No hace falta</dt><dd>Saber programar, pedir la verificación de Google ni estar en el programa de socios de YouTube.</dd></div>
+  </dl>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     4 · INSTALAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="instalar">
+  <p class="phase">Fase 1 · La skill</p>
+  <h2>Instalar la skill: pega el enlace</h2>
+  <hr class="rule">
+
+  <div class="step">
+    <span class="step-num">01</span>
+    <h3>Dásela a tu agente</h3>
+    <div class="step-body">
+      <p>Copia el mensaje del principio de esta página y pégalo en tu agente. Él descarga la skill, la deja en su carpeta y empieza a guiarte con la conexión. Si prefieres hacerlo a mano, es la misma carpeta para todos; sólo cambia dónde se deja:</p>
+    </div>
+  </div>
+
+  <div class="fork pick">
+    <h3>Claude Code</h3>
+    <p>Pega el mensaje con el enlace. A mano: descomprime el <code>.zip</code> en <code>~/.claude/skills/</code>, de forma que quede <code>~/.claude/skills/youtube-agentes/SKILL.md</code> con su carpeta <code>scripts</code> al lado.</p>
+  </div>
+  <div class="fork">
+    <h3>Claude Desktop (Cowork)</h3>
+    <p>Descarga el <code>.zip</code> de arriba y súbelo en <em>Ajustes → Capacidades → Skills</em>. Trabaja en una carpeta de tu ordenador para que pueda ejecutar comandos.</p>
+  </div>
+  <div class="fork">
+    <h3>Hermes</h3>
+    <p>Pega el mensaje, o deja la carpeta en <code>~/.hermes/skills/youtube-agentes/</code>. Con el gateway encendido, la usas desde Telegram o WhatsApp.</p>
+  </div>
+  <div class="fork">
+    <h3>OpenClaw</h3>
+    <p>Pega el mensaje, o deja la carpeta en <code>skills/</code> de tu espacio de trabajo (o en <code>~/.openclaw/skills/</code>), con la misma estructura.</p>
+  </div>
+
+  <div class="note">
+    <span class="note-title">Qué hay dentro</span>
+    <p>Dos archivos: <code>SKILL.md</code>, las instrucciones de los cinco agentes, y <code>scripts/yt.py</code>, el programa que habla con YouTube y guarda tu acceso. Son texto: puedes abrirlos y leerlos antes de instalar nada.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     5 · GOOGLE
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="google">
+  <p class="phase">Fase 2 · La conexión oficial</p>
+  <h2>La conexión oficial con Google</h2>
+  <hr class="rule">
+
+  <p>Vas a crear una app en Google Cloud (es sólo una ficha, no hay que programar nada) para que Google sepa quién le pide acceso a tu canal: tú mismo. Unos diez minutos. Google cambia nombres de botones a menudo; si alguno no coincide, busca el más parecido: el orden no cambia. Tu agente te va guiando con estos mismos pasos.</p>
+
+  <div class="step">
+    <span class="step-num">02</span>
+    <h3>Crea el proyecto</h3>
+    <div class="step-body">
+      <p>Entra en <a href="https://console.cloud.google.com/">console.cloud.google.com</a> con la cuenta de Google de tu canal y acepta las condiciones. Arriba, en el selector de proyectos, <em>Proyecto nuevo</em>.</p>
+      <dl>
+        <div class="field"><dt>Nombre</dt><dd>El que quieras, por ejemplo <strong>Agente de contenido</strong>. Mejor sin «YouTube» ni «Google» en el nombre.</dd></div>
+        <div class="field"><dt>Organización</dt><dd><em>Sin organización</em>, salvo que uses una cuenta de empresa.</dd></div>
+      </dl>
+      <p>Si te ofrece una prueba gratuita o activar la facturación, no hace falta: sáltalo.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">03</span>
+    <h3>Activa las dos API</h3>
+    <div class="step-body">
+      <p>En el menú, <em>APIs y servicios → Biblioteca</em>. Busca cada una, entra y pulsa <em>Habilitar</em>:</p>
+      <dl>
+        <div class="field"><dt>YouTube Data API v3</dt><dd>Leer el canal, los vídeos y los comentarios, y hacer cambios.</dd></div>
+        <div class="field"><dt>YouTube Analytics API</dt><dd>Leer tus estadísticas: visualizaciones, retención, suscriptores ganados y público.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">04</span>
+    <h3>Rellena la ficha de la app</h3>
+    <div class="step-body">
+      <p>En el menú, <strong>Google Auth Platform</strong> (en algunas cuentas aún se llama <em>Pantalla de consentimiento de OAuth</em>) → <em>Empezar</em>.</p>
+      <dl>
+        <div class="field"><dt>Nombre de la app</dt><dd>El mismo del proyecto. Es lo que verás en la pantalla de permiso.</dd></div>
+        <div class="field"><dt>Correo de asistencia</dt><dd>El tuyo.</dd></div>
+        <div class="field"><dt>Público</dt><dd><strong>Externo</strong>. (<em>Interno</em> sólo existe para cuentas de empresa de Google Workspace.)</dd></div>
+        <div class="field"><dt>Información de contacto</dt><dd>Tu correo otra vez. Aceptas la política y <em>Crear</em>.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">05</span>
+    <h3>Publica la app</h3>
+    <div class="step-body">
+      <p>En <em>Google Auth Platform → Público</em>, el estado empieza en <strong>Prueba</strong>. Pulsa <strong>Publicar aplicación</strong> y confirma: pasa a <strong>En producción</strong>.</p>
+      <div class="warn">
+        <span class="warn-title">Si te lo saltas, se desconecta cada semana</span>
+        <p>En modo «Prueba», Google caduca la autorización a los siete días y tendrías que volver a conectar el canal cada semana. «Publicar» aquí no hace pública tu app ni la enseña en ningún sitio: sólo quita esa caducidad. Tampoco hace falta enviarla a verificar: sin verificar admite hasta 100 cuentas, y tú vas a usar una.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">06</span>
+    <h3>Crea el cliente y descarga el archivo</h3>
+    <div class="step-body">
+      <p>En <em>Google Auth Platform → Clientes</em>, <em>Crear cliente</em>.</p>
+      <dl>
+        <div class="field"><dt>Tipo de aplicación</dt><dd><strong>App de escritorio</strong>. Con «Aplicación web» no funciona.</dd></div>
+        <div class="field"><dt>Nombre</dt><dd>El que quieras.</dd></div>
+      </dl>
+      <p>Al crearlo, pulsa <strong>Descargar JSON</strong>. Queda en tu carpeta de Descargas con un nombre que empieza por <code>client_secret_</code>. Déjalo ahí: el paso siguiente lo encuentra solo.</p>
+      <div class="warn">
+        <span class="warn-title">Ese archivo identifica tu app</span>
+        <p>No lo pegues en un chat, en un documento compartido ni en un repositorio. La skill lo copia a una carpeta que sólo lees tú y tiene prohibido enseñarlo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     6 · CONECTAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="conectar">
+  <p class="phase">Fase 3 · En tu ordenador</p>
+  <h2>Conectar tu canal</h2>
+  <hr class="rule">
+
+  <div class="step">
+    <span class="step-num">07</span>
+    <h3>Dile a tu agente que conecte</h3>
+    <div class="step-body">
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Ya tengo el archivo de Google en Descargas. Conecta mi canal de YouTube con la skill youtube-agentes.</pre>
+      </div>
+      <p>Se abre el navegador en la pantalla de Google. Tres cosas ahí:</p>
+      <dl>
+        <div class="field"><dt>Elige la cuenta y el canal</dt><dd>Si tu canal es una <strong>cuenta de marca</strong>, aparece como opción aparte debajo de tu nombre: elige el canal, no tu cuenta personal.</dd></div>
+        <div class="field"><dt>«Google no ha verificado esta aplicación»</dt><dd>Es el aviso normal de una app que no has enviado a verificar, y esa app es la tuya, la que acabas de crear. Pulsa <em>Configuración avanzada → Ir a (nombre de tu app)</em>.</dd></div>
+        <div class="field"><dt>Marca las dos casillas</dt><dd>Gestionar tu cuenta de YouTube y ver los informes de YouTube Analytics. Si dejas una sin marcar, la mitad de la skill no funciona.</dd></div>
+      </dl>
+      <p>Al aceptar, la pestaña te dice que el canal está conectado y puedes cerrarla.</p>
+      <div class="note">
+        <span class="note-title">Si el navegador no se abre</span>
+        <p>Pasa cuando el agente corre en un servidor, en un contenedor o en un entorno aislado. Dile «conecta en modo manual»: te da una dirección, la abres tú, autorizas y acabas en una página de <code>127.0.0.1</code> que no carga. Es lo esperado: copia esa dirección entera de la barra del navegador y dásela a tu agente para que termine.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">08</span>
+    <h3>Comprueba que conecta</h3>
+    <div class="step-body">
+      <div class="code">
+        <button class="copy" type="button">Copiar</button>
+        <pre>Con la skill youtube-agentes: comprueba la conexión y dime qué canal ves.</pre>
+      </div>
+      <div class="ok">
+        <span class="ok-title">Bien</span>
+        <p>Te dice el nombre de tu canal, tus suscriptores y cuántos vídeos tienes. Si sale otro canal o un error, ve a <a href="#diagnostico">Diagnóstico</a>.</p>
+      </div>
+      <p>El acceso queda guardado en la carpeta <code>.youtube-agente</code> de tu usuario, sólo legible por ti, y se renueva solo: no hay nada que repetir cada mes.</p>
+      <div class="note">
+        <span class="note-title">Cortar el acceso en un segundo</span>
+        <p>En <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> buscas tu app y pulsas <em>Eliminar todas las conexiones</em>. La llave deja de servir al momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     7 · USAR
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="usar">
+  <p class="phase">Fase 4 · El día a día</p>
+  <h2>Usar los cinco agentes</h2>
+  <hr class="rule">
+
+  <p>No hay comandos que memorizar: le pides lo que quieres y la skill elige el agente. Estas son las peticiones que mejor funcionan para empezar.</p>
+
+  <h3>1 · Títulos con la miniatura pensada</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill youtube-agentes: dame el título y la miniatura para mi próximo vídeo. Va de <span class="k">TEMA</span>.</pre>
+  </div>
+  <p>Mira primero qué títulos tuyos han traído más visualizaciones y suscriptores, y te da cinco opciones de menos de 60 caracteres, cada una con su miniatura descrita: qué se ve, qué texto lleva (cuatro palabras como mucho) y por qué no repite el título. Si el vídeo ya está subido, le dices cuál y lo cambia él. La imagen de la miniatura la haces tú con esa descripción; si se la pasas, la sube.</p>
+
+  <h3>2 · Comentarios</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill youtube-agentes: revisa los comentarios sin responder de mi canal y prepárame las respuestas.</pre>
+  </div>
+  <p>Te enseña una tabla. Le dices cuáles publica («todas menos la 4», «cambia la 2 por…») y sólo entonces responde, de veinte en veinte.</p>
+
+  <h3>3 · Canal</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill youtube-agentes: revisa mi canal y dime qué cambiar para que quien entre se suscriba.</pre>
+  </div>
+  <p>Te pedirá una captura de cómo se ve tu canal, porque la API no describe el banner. La descripción puede cambiarla él cuando la apruebes; el tráiler, el orden de la portada y el banner los cambias tú en Studio, y te dice dónde.</p>
+
+  <h3>4 · Plan semanal</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill youtube-agentes: planifícame la semana que viene. Este mes quiero <span class="k">OBJETIVO</span>.</pre>
+  </div>
+  <p>Para dejar un vídeo programado: lo subes tú en YouTube Studio como <strong>privado</strong>, y él le pone título, descripción y miniatura y lo programa para el día y la hora del plan.</p>
+
+  <h3>5 · Vídeos virales</h3>
+  <div class="code">
+    <button class="copy" type="button">Copiar</button>
+    <pre>Con la skill youtube-agentes: busca qué vídeos están funcionando en mi nicho y escríbeme un guion nuevo. Mi nicho es <span class="k">NICHO</span>.</pre>
+  </div>
+  <p>Busca los vídeos con más visualizaciones de los últimos meses y compara cada uno con los suscriptores de su propio canal: uno con 200.000 visualizaciones en un canal de 5.000 suscriptores dice más que uno con un millón en un canal de diez millones. Te enseña los cinco que más destacan, con su enlace.</p>
+  <p>De los que elijas te pide la transcripción. En YouTube, debajo del vídeo: <em>…más → Mostrar transcripción</em>, copias y pegas. Con ella te explica el título, el hook y cómo lo cuentan, y te escribe un guion nuevo con tu forma de hablar (la saca de los subtítulos de tus propios vídeos, que sí puede leer) y pensado para tu público.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     8 · CUOTA
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="cuota">
+  <p class="phase">Mantenimiento</p>
+  <h2>La cuota diaria</h2>
+  <hr class="rule">
+
+  <p>Google le da a cada proyecto una cuota gratuita al día. Para un canal sobra, pero conviene saber qué gasta cada cosa. Se repone a medianoche, hora del Pacífico (por la mañana en España).</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Qué</th><th>Cuánto hay al día</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>Búsquedas de vídeos (agente 5)</td><td>100 búsquedas</td><td>Cada una devuelve hasta 50 vídeos. Un análisis de nicho gasta dos o tres.</td></tr>
+        <tr><td>Todo lo demás</td><td>10.000 unidades</td><td>Leer cuesta 1. Responder un comentario, cambiar un título o subir una miniatura, 50. Leer los subtítulos de un vídeo tuyo, 250.</td></tr>
+        <tr><td>Respuestas a comentarios</td><td>Unas 200 como techo</td><td>Si no gastas en nada más. Una tanda de 20 son 1.000 unidades.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>La skill hace la cuenta antes de una tanda de cambios y te avisa de cuántas búsquedas lleva. El consumo real lo ves en Google Cloud, en <em>APIs y servicios → YouTube Data API v3 → Cuotas</em>.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     9 · NEGOCIOS
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="negocios">
+  <p class="phase">Para cobrarlo</p>
+  <h2>Montárselo a un negocio</h2>
+  <hr class="rule">
+
+  <p>Lo mismo que has hecho con tu canal se puede hacer con el de un cliente y cobrarle una cuota mensual por llevarlo. Tres formas, de más limpia a más escalable:</p>
+
+  <div class="mode pick">
+    <h3>La app es del cliente <span class="tag">esta</span></h3>
+    <p>Haces con él los pasos 2 a 8 con su cuenta de Google. La llave es suya, tiene su propia cuota y, si dejáis de trabajar juntos, la retira y ya está. Es la opción más clara para los dos.</p>
+  </div>
+  <div class="mode">
+    <h3>Su canal, autorizado en tu app</h3>
+    <p>Usas tu proyecto de Google Cloud y el cliente sólo hace el paso 7: inicia sesión con su cuenta y acepta. Verá el aviso de app sin verificar, así que explícaselo antes. Va bien para unos pocos clientes: el límite sin verificar es de 100 cuentas, y <strong>todos comparten tu cuota diaria</strong>. Deja por escrito que te autoriza.</p>
+  </div>
+  <div class="mode">
+    <h3>Producto para cualquiera</h3>
+    <p>Si quieres que cualquier negocio se conecte solo desde tu web, tu app tiene que pasar la verificación de Google (política de privacidad publicada, dominio verificado y un vídeo de cómo se usa cada permiso) y la revisión de cumplimiento de la API de YouTube. Ya es un proyecto, no una tarde.</p>
+  </div>
+
+  <div class="caution">
+    <span class="caution-title">Un canal, una carpeta</span>
+    <p>Con varios clientes, una carpeta de credenciales por canal (<code>~/.youtube-agente-cliente1</code>…) y dile a tu agente cuál usar antes de cada trabajo. La skill enseña siempre el nombre del canal al comprobar la conexión: así nunca se responde en el canal equivocado.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     10 · DIAGNÓSTICO
+     ══════════════════════════════════════════════════════════════════ -->
+
+<section id="diagnostico">
+  <p class="phase">Si algo falla</p>
+  <h2>Diagnóstico</h2>
+  <hr class="rule">
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Síntoma</th><th>Qué pasa y cómo se arregla</th></tr></thead>
+      <tbody>
+        <tr><td>«Acceso bloqueado» o error <code>403: access_denied</code> al autorizar</td><td>La app sigue en «Prueba» y tu cuenta no está en la lista de usuarios de prueba. Publícala (<a href="#google">paso 5</a>).</td></tr>
+        <tr><td>El botón <em>Publicar aplicación</em> no aparece o está desactivado</td><td>Quédate en «Prueba»: en <em>Público → Usuarios de prueba</em> añade el correo de la cuenta del canal. Funciona igual, pero tendrás que volver a conectar cada siete días.</td></tr>
+        <tr><td>Se desconecta sola a los siete días</td><td>Lo mismo: la app está en «Prueba». Publícala y vuelve a conectar.</td></tr>
+        <tr><td>Error <code>redirect_uri_mismatch</code></td><td>El cliente es de tipo «Aplicación web». Crea otro de tipo «App de escritorio» (<a href="#google">paso 6</a>) y conecta con el archivo nuevo.</td></tr>
+        <tr><td>Conecta, pero ve otro canal o ninguno</td><td>En la pantalla de Google elegiste tu cuenta personal y el canal es una cuenta de marca. Vuelve a conectar y elige el canal.</td></tr>
+        <tr><td>«…API has not been used in project… or it is disabled»</td><td>Falta activar una de las dos API (<a href="#google">paso 3</a>). Tarda un par de minutos en hacer efecto.</td></tr>
+        <tr><td>Las estadísticas dan error y lo demás funciona</td><td>No marcaste la casilla de YouTube Analytics al autorizar. Vuelve a conectar y marca las dos.</td></tr>
+        <tr><td><code>quotaExceeded</code></td><td>Has gastado la cuota de hoy. Se repone a medianoche del Pacífico (<a href="#cuota">La cuota diaria</a>).</td></tr>
+        <tr><td>No deja subir la miniatura</td><td>El canal no tiene activadas las miniaturas personalizadas (se activan verificando el teléfono en <a href="https://www.youtube.com/verify">youtube.com/verify</a>), o la imagen pesa más de 2 MB.</td></tr>
+        <tr><td>Las cifras no coinciden con Studio</td><td>La API de Analytics va con dos o tres días de retraso. Los últimos días salen incompletos.</td></tr>
+        <tr><td>El agente dice que no hay Python</td><td>Pídele que lo instale, o instálalo desde <a href="https://www.python.org/downloads/">python.org</a>. Cualquier versión 3.8 o posterior vale.</td></tr>
+        <tr><td>El agente dice que el canal no está conectado</td><td>Las credenciales están en otra máquina u otro usuario. Si tu agente corre en un servidor, la conexión se hace en ese servidor, en modo manual.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Verificado contra la documentación de YouTube Data API v3 (costes de cuota, comentarios, vídeos, miniaturas y subtítulos), YouTube Analytics API y Google Auth Platform · diciembre de 2026.<br>
+  Nota de vigencia: Google renombra pantallas de la consola, métricas y límites con frecuencia. Si un botón no coincide, el orden de los pasos sigue siendo el mismo.
+</footer>
+
+</div>
+</main>
+
+</body>
+</html>
