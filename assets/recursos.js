@@ -32,7 +32,7 @@
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
                 'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar' |
-                'youtube'; la ilustración,
+                'youtube' | 'roadmap'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -42,6 +42,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'roadmap-enero',
+    titulo: 'El roadmap para cerrar clientes de IA en enero',
+    kicker: 'Roadmap · Clientes de IA',
+    resumen: 'El plan día a día para llegar a enero con la propuesta hecha: del 21 al 31 de diciembre eliges el proceso que le come el tiempo al dueño, lo mides en horas y euros, montas el agente y preparas una propuesta de una página. Del 1 al 31 de enero, la presentas semana a semana. Con calculadora y plantillas para copiar.',
+    etiquetas: ['Agentes', 'Clientes', 'Ventas', 'Plantillas'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'El roadmap para cerrar',
+      resto: 'clientes de IA en enero',
+      grafico: 'roadmap',
+      color: '#fbba23',
+      promesa: 'PROCESO, AGENTE Y PROPUESTA\n*ANTES DE ENERO*, Y EN ENERO *A PRESENTAR*'
+    }
+  },
   {
     slug: 'skill-youtube-agentes',
     titulo: 'Cinco agentes que te llevan el canal de YouTube',

@@ -1774,6 +1774,57 @@
     }
   };
 
+  /* --- Roadmap de enero: los días de diciembre con las tres casillas
+         hechas, y el pico de enero con la marca del que llega listo justo
+         antes y la del que empieza, punteada, después. ------------------ */
+  GRAFICOS.roadmap = function (c, X, Y, S, U) {
+    var base = Y + S * 0.86, x0 = X + S * 0.02, xm = X + S * 0.44, x1 = X + S * 0.98;
+
+    /* el eje y el corte entre los dos meses */
+    trazo(c, U, 0.13);
+    c.beginPath(); c.moveTo(x0, base); c.lineTo(x1, base); c.stroke();
+    trazo(c, U, 0.09); c.setLineDash([U * 0.3, U * 0.24]);
+    c.beginPath(); c.moveTo(xm, Y + S * 0.10); c.lineTo(xm, base); c.stroke();
+    c.setLineDash([]);
+
+    /* diciembre: tres casillas apiladas y marcadas (proceso, agente, propuesta) */
+    var cw = S * 0.13, gap = S * 0.05, cx = x0 + S * 0.05;
+    for (var i = 0; i < 3; i++) {
+      var cy = base - S * 0.08 - (i + 1) * cw - i * gap;
+      trazo(c, U, 0.13); caja(c, cx, cy, cw, cw, i === 2 ? ACENTO : null);
+      trazo(c, U, 0.15); c.strokeStyle = i === 2 ? T.fondo : ACENTO;
+      poli(c, [[cx + cw * 0.22, cy + cw * 0.52], [cx + cw * 0.42, cy + cw * 0.72], [cx + cw * 0.78, cy + cw * 0.30]]);
+      c.stroke();
+      c.fillStyle = conAlfa(ACENTO, 0.45);
+      c.fillRect(cx + cw + S * 0.04, cy + cw * 0.38, S * (0.14 - i * 0.02), cw * 0.24);
+    }
+
+    /* enero: el presupuesto que sube y cae */
+    var px = xm + S * 0.22, py = Y + S * 0.16;
+    c.beginPath();
+    c.moveTo(xm, base - S * 0.04);
+    c.bezierCurveTo(xm + S * 0.12, base - S * 0.06, px - S * 0.08, py, px, py);
+    c.bezierCurveTo(px + S * 0.08, py, x1 - S * 0.10, base - S * 0.10, x1, base - S * 0.12);
+    c.lineTo(x1, base); c.lineTo(xm, base); c.closePath();
+    c.fillStyle = conAlfa(ACENTO, 0.16); c.fill();
+    trazo(c, U, 0.13);
+    c.beginPath();
+    c.moveTo(xm, base - S * 0.04);
+    c.bezierCurveTo(xm + S * 0.12, base - S * 0.06, px - S * 0.08, py, px, py);
+    c.bezierCurveTo(px + S * 0.08, py, x1 - S * 0.10, base - S * 0.10, x1, base - S * 0.12);
+    c.stroke();
+
+    /* tú, justo antes del pico: marca llena; los demás, después y punteada */
+    var tx = xm + S * 0.06, ox = x1 - S * 0.12;
+    trazo(c, U, 0.13);
+    c.beginPath(); c.moveTo(tx, base); c.lineTo(tx, Y + S * 0.08); c.stroke();
+    c.fillStyle = ACENTO; c.beginPath(); c.arc(tx, Y + S * 0.08, S * 0.035, 0, Math.PI * 2); c.fill();
+    c.setLineDash([U * 0.3, U * 0.24]); c.globalAlpha = 0.55;
+    c.beginPath(); c.moveTo(ox, base); c.lineTo(ox, Y + S * 0.50); c.stroke();
+    c.beginPath(); c.arc(ox, Y + S * 0.50 - S * 0.035, S * 0.035, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]); c.globalAlpha = 1;
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;
