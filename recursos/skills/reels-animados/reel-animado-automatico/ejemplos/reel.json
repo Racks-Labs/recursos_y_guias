@@ -1,0 +1,65 @@
+{
+  "formato": "reel",
+  "voz": "es-ES-AlvaroNeural",
+  "ritmo": "+12%",
+  "acento": "#ffd400",
+  "firma": "@tucuenta",
+  "musica": "",
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "dice": "Este reel no lo ha editado nadie.",
+      "texto": "Este reel no lo ha editado *nadie*"
+    },
+    {
+      "tipo": "titular",
+      "dice": "En treinta segundos vas a saber cómo se hace, y con qué herramientas.",
+      "texto": "Cómo se hace en *30 segundos*"
+    },
+    {
+      "tipo": "ventana",
+      "dice": "Todo empieza con una frase. Le dices a la inteligencia artificial de qué va el vídeo.",
+      "titulo": "Antigravity",
+      "texto": "Hazme un reel sobre cómo dormir mejor",
+      "respuesta": "Guion listo. Empiezo a montar."
+    },
+    {
+      "tipo": "pasos",
+      "dice": "Edge TTS pone la voz, Whisper marca cada palabra, HyperFrames lo anima y FFmpeg lo exporta.",
+      "titulo": "Cuatro herramientas",
+      "items": [
+        { "texto": "Edge TTS: la voz", "cuando": "Edge" },
+        { "texto": "Whisper: los tiempos", "cuando": "Whisper" },
+        { "texto": "HyperFrames: la animación", "cuando": "HyperFrames" },
+        { "texto": "FFmpeg: el vídeo final", "cuando": "FFmpeg" }
+      ]
+    },
+    {
+      "tipo": "titular",
+      "dice": "Pero lo mejor no es que sea automático.",
+      "texto": "Lo mejor *no es* que sea automático"
+    },
+    {
+      "tipo": "compara",
+      "dice": "Antes, para cambiar una frase, volvías a editar. Ahora cambias el texto y el vídeo se rehace solo.",
+      "izquierda": { "titulo": "Antes", "texto": "Cambias una frase y vuelves a editar", "cuando": "Antes" },
+      "derecha": { "titulo": "Ahora", "texto": "Cambias el texto y se rehace solo", "cuando": "Ahora" }
+    },
+    {
+      "tipo": "dato",
+      "dice": "Y no pagas ni una licencia de edición: cero euros.",
+      "desde": 100,
+      "valor": 0,
+      "sufijo": " €",
+      "texto": "en licencias de edición"
+    },
+    {
+      "tipo": "cta",
+      "dice": "Comenta la palabra reel y te paso la guía completa.",
+      "antes": "Comenta",
+      "palabra": "REEL",
+      "despues": "y te paso la guía",
+      "cuando": "reel"
+    }
+  ]
+}

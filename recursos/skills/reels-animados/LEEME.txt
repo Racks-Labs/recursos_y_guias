@@ -1,0 +1,12 @@
+REELS ANIMADOS · RACKS ACADEMY
+
+Tres skills que trabajan juntas:
+
+  reel-animado-automatico         de un tema a un vídeo animado, sin cámara
+  guion-reel-8-piezas             escribe el guion con la fórmula de retención
+  edicion-reel-hyperframes-edits  edita el vídeo cuando sales tú a cámara
+
+Antigravity: copia las tres carpetas en .agents/skills/, dentro de tu proyecto.
+Claude Code: cópialas en ~/.claude/skills/
+
+Después, pide: «Hazme un reel animado sobre…»

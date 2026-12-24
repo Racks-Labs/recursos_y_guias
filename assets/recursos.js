@@ -32,7 +32,7 @@
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
                 'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar' |
-                'youtube' | 'roadmap'; la ilustración,
+                'youtube' | 'roadmap' | 'reelsolo'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -42,6 +42,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'reels-animados',
+    titulo: 'Reels animados que se montan solos, sin salir a cámara',
+    kicker: 'Skills · Vídeo automático',
+    resumen: 'Escribes un tema y sale el reel o el vídeo de YouTube: guion, voz, subtítulos palabra a palabra, animaciones y volumen. Con Antigravity, Edge TTS, Whisper, HyperFrames y FFmpeg, que se instalan con un solo mensaje. De regalo, la skill de guion de 8 piezas y la que usamos para editar cuando sales a cámara.',
+    etiquetas: ['Antigravity', 'Skills', 'HyperFrames', 'Reels'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Skills:',
+      destacado: 'Reels animados que se montan solos,',
+      resto: 'sin salir a cámara',
+      grafico: 'reelsolo',
+      color: '#9a72f8',
+      promesa: 'ESCRIBES EL *TEMA* Y SALE EL *VÍDEO*:\nVOZ, SUBTÍTULOS Y ANIMACIÓN'
+    }
+  },
   {
     slug: 'roadmap-enero',
     titulo: 'El roadmap para cerrar clientes de IA en enero',

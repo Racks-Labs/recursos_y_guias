@@ -1825,6 +1825,51 @@
     c.setLineDash([]); c.globalAlpha = 1;
   };
 
+  /* --- Reels que se montan solos: la frase que escribes, con su cursor,
+         y el móvil con el reel ya hecho; debajo, la voz con la palabra
+         que suena marcada en el subtítulo. ----------------------------- */
+  GRAFICOS.reelsolo = function (c, X, Y, S, U) {
+    /* lo que escribes: una caja con una línea y el cursor */
+    var bx = X, by = Y + S * 0.10, bw = S * 0.38, bh = S * 0.20;
+    trazo(c, U, 0.13); caja(c, bx, by, bw, bh);
+    c.fillStyle = conAlfa(ACENTO, 0.5);
+    c.fillRect(bx + S * 0.04, by + bh * 0.42, S * 0.20, bh * 0.16);
+    c.fillStyle = ACENTO;
+    c.fillRect(bx + S * 0.27, by + bh * 0.26, S * 0.022, bh * 0.48);
+
+    /* la voz que sale de ahí, con el tramo que está sonando */
+    var altos = [0.05, 0.11, 0.17, 0.09, 0.20, 0.14, 0.07, 0.12, 0.05];
+    var my = Y + S * 0.62;
+    altos.forEach(function (a, k) {
+      c.fillStyle = k > 2 && k < 6 ? ACENTO : conAlfa(ACENTO, 0.38);
+      c.fillRect(bx + k * S * 0.043, my - S * a / 2, S * 0.024, S * a);
+    });
+    trazo(c, U, 0.11);
+    c.beginPath(); c.moveTo(bx + bw / 2, by + bh + S * 0.05); c.lineTo(bx + bw / 2, my - S * 0.16); c.stroke();
+    poli(c, [[bx + bw / 2 - S * 0.03, my - S * 0.19], [bx + bw / 2, my - S * 0.155], [bx + bw / 2 + S * 0.03, my - S * 0.19]]); c.stroke();
+    c.beginPath(); c.moveTo(bx + bw + S * 0.03, my); c.lineTo(X + S * 0.50, my); c.stroke();
+    poli(c, [[X + S * 0.47, my - S * 0.03], [X + S * 0.505, my], [X + S * 0.47, my + S * 0.03]]); c.stroke();
+
+    /* el móvil con el reel montado */
+    var px = X + S * 0.55, py = Y + S * 0.02, pw = S * 0.45, ph = S * 0.94;
+    trazo(c, U, 0.15); caja(c, px, py, pw, ph);
+    c.fillStyle = conAlfa(ACENTO, 0.16); c.fillRect(px + S * 0.03, py + S * 0.03, pw - S * 0.06, ph - S * 0.06);
+    c.fillStyle = conAlfa(ACENTO, 0.5);
+    c.fillRect(px + pw * 0.16, py + ph * 0.15, pw * 0.68, ph * 0.055);
+    c.fillRect(px + pw * 0.26, py + ph * 0.235, pw * 0.48, ph * 0.055);
+    c.fillStyle = ACENTO; c.fillRect(px + pw * 0.16, py + ph * 0.33, pw * 0.68, ph * 0.12);
+    /* gráfico que crece dentro del reel */
+    [0.07, 0.11, 0.16].forEach(function (a, k) {
+      c.fillStyle = k === 2 ? ACENTO : conAlfa(ACENTO, 0.5);
+      c.fillRect(px + pw * (0.22 + k * 0.21), py + ph * 0.68 - ph * a, pw * 0.14, ph * a);
+    });
+    /* subtítulo de tres palabras, con una encendida */
+    [[0.14, 0.20], [0.38, 0.27], [0.69, 0.17]].forEach(function (f, k) {
+      c.fillStyle = k === 1 ? ACENTO : conAlfa(ACENTO, 0.38);
+      c.fillRect(px + pw * f[0], py + ph * 0.78, pw * f[1], ph * 0.045);
+    });
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;
