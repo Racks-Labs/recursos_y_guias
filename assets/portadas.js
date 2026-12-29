@@ -1870,6 +1870,31 @@
     });
   };
 
+  /* --- Motor de vídeo: tres carpetas que entran en un bloque de cuatro
+         piezas, y el reel que sale por el otro lado. --------------------- */
+  GRAFICOS.motor = function (c, X, Y, S, U) {
+    [0.08, 0.40, 0.72].forEach(function (f, k) {          /* las carpetas */
+      var x = X, y = Y + S * f, w = S * 0.23, h = S * 0.17;
+      trazo(c, U, 0.13);
+      poli(c, [[x, y], [x + w * 0.42, y], [x + w * 0.54, y + h * 0.2], [x + w, y + h * 0.2], [x + w, y + h], [x, y + h]], true);
+      if (k === 1) { c.fillStyle = conAlfa(ACENTO, 0.3); c.fill(); }
+      c.stroke();
+      c.beginPath(); c.moveTo(x + w + S * 0.02, y + h * 0.6); c.lineTo(X + S * 0.32, Y + S * 0.485); c.stroke();
+    });
+    var mx = X + S * 0.34, my = Y + S * 0.325, l = S * 0.15, e = S * 0.02;
+    [0, 1, 2, 3].forEach(function (k) {                   /* las cuatro piezas */
+      var x = mx + (k % 2) * (l + e), y = my + (k > 1 ? l + e : 0);
+      caja(c, x, y, l, l, k === 0 || k === 3 ? ACENTO : conAlfa(ACENTO, 0.38));
+    });
+    trazo(c, U, 0.13);
+    c.beginPath(); c.moveTo(X + S * 0.68, Y + S * 0.485); c.lineTo(X + S * 0.735, Y + S * 0.485); c.stroke();
+    var px = X + S * 0.75, py = Y + S * 0.24, pw = S * 0.25, ph = S * 0.49;
+    trazo(c, U, 0.15); caja(c, px, py, pw, ph);           /* el reel */
+    poli(c, [[px + pw * 0.35, py + ph * 0.36], [px + pw * 0.72, py + ph * 0.48], [px + pw * 0.35, py + ph * 0.60]], true);
+    c.fillStyle = ACENTO; c.fill();
+    c.fillStyle = conAlfa(ACENTO, 0.5); c.fillRect(px + pw * 0.2, py + ph * 0.78, pw * 0.6, ph * 0.05);
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

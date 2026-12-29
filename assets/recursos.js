@@ -32,7 +32,7 @@
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
                 'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar' |
-                'youtube' | 'roadmap' | 'reelsolo'; la ilustración,
+                'youtube' | 'roadmap' | 'reelsolo' | 'motor'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -42,6 +42,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'motor-video-antigravity',
+    titulo: 'Tu motor de vídeo gratis con Google Antigravity',
+    kicker: 'Guía · Vídeo con IA',
+    resumen: 'Las carpetas, las cuatro herramientas y los prompts exactos para que Antigravity monte tus reels animados con tu propio estilo. Cuatro pasos, sin línea de tiempo.',
+    etiquetas: ['Antigravity', 'HyperFrames', 'Reels', 'Prompts'],
+    estado: 'live',
+    fecha: '2026-12',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'Tu motor de vídeo gratis',
+      resto: 'con Google Antigravity',
+      grafico: 'motor',
+      color: '#468af6',
+      promesa: 'CUATRO PASOS Y *LOS PROMPTS EXACTOS*\nPARA REELS CON *TU ESTILO*'
+    }
+  },
   {
     slug: 'reels-animados',
     titulo: 'Reels animados que se montan solos, sin salir a cámara',
