@@ -32,7 +32,7 @@
                 'cerebro' | 'reparto' | 'montaje' |
                 'termometro' | 'sobre' | 'humanizar' | 'entrevista' | 'panel' | 'tutor' |
                 'instagram' | 'calco' | 'cuotas' | 'niveles' | 'cuatro' | 'ampliar' |
-                'youtube' | 'roadmap' | 'reelsolo' | 'motor'; la ilustración,
+                'youtube' | 'roadmap' | 'reelsolo' | 'motor' | 'anuncio'; la ilustración,
                 que dibuja lo que se lleva el lector, no un adorno
      color      acento de la portada, elegido por el tema del recurso
      promesa    banda inferior; una línea por salto, *entre asteriscos* va en negrita
@@ -42,6 +42,24 @@
    ========================================================================== */
 
 window.RACKS_RESOURCES = [
+  {
+    slug: 'anuncios-negocios-claude',
+    titulo: 'Anuncios animados con Claude para vender a negocios de tu zona',
+    kicker: 'Guía · Anuncios con IA',
+    resumen: 'Le pasas a Claude el texto, el logo y una canción, y te monta el anuncio. Con los prompts para copiar, el truco para cambiar una fecha en un minuto y el mensaje para ofrecérselo a un negocio.',
+    etiquetas: ['Claude Code', 'Remotion', 'Anuncios', 'Negocio'],
+    estado: 'live',
+    fecha: '2027-01',
+    portada: {
+      coleccion: 'Colección Racks',
+      prefijo: 'Guía:',
+      destacado: 'Anuncios animados con Claude',
+      resto: 'para vender a negocios de tu zona',
+      grafico: 'anuncio',
+      color: '#f5911a',
+      promesa: 'TEXTO, LOGO Y CANCIÓN: *CLAUDE LO MONTA*\nY TÚ *SE LO VENDES A UN NEGOCIO*'
+    }
+  },
   {
     slug: 'motor-video-antigravity',
     titulo: 'Tu motor de vídeo gratis con Google Antigravity',

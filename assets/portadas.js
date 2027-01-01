@@ -1895,6 +1895,28 @@
     c.fillStyle = conAlfa(ACENTO, 0.5); c.fillRect(px + pw * 0.2, py + ph * 0.78, pw * 0.6, ph * 0.05);
   };
 
+  /* --- Anuncio para un negocio: la tienda del barrio, con su toldo, y el
+         anuncio en marcha dentro del escaparate. ------------------------- */
+  GRAFICOS.anuncio = function (c, X, Y, S, U) {
+    var x = X + S * 0.06, w = S * 0.88, y = Y + S * 0.14, h = S * 0.72, t = S * 0.17, n = 6;
+    for (var k = 0; k < n; k++) {                         /* el toldo */
+      var a = x + w * k / n;
+      poli(c, [[a, y], [a + w / n, y], [a + w / n, y + t], [a + w / n / 2, y + t * 1.3], [a, y + t]], true);
+      c.fillStyle = k % 2 ? conAlfa(ACENTO, 0.25) : ACENTO; c.fill();
+    }
+    trazo(c, U, 0.15);
+    c.beginPath(); c.moveTo(x + S * 0.03, y + t * 1.3); c.lineTo(x + S * 0.03, y + h);
+    c.lineTo(x + w - S * 0.03, y + h); c.lineTo(x + w - S * 0.03, y + t * 1.3); c.stroke();
+    var px = x + S * 0.10, py = y + S * 0.30, pw = S * 0.44, ph = S * 0.30;
+    trazo(c, U, 0.13); caja(c, px, py, pw, ph, conAlfa(ACENTO, 0.16));   /* el anuncio */
+    c.strokeRect(px, py, pw, ph);
+    poli(c, [[px + pw * 0.40, py + ph * 0.26], [px + pw * 0.66, py + ph * 0.50], [px + pw * 0.40, py + ph * 0.74]], true);
+    c.fillStyle = ACENTO; c.fill();
+    trazo(c, U, 0.13);                                    /* la puerta */
+    c.strokeRect(x + S * 0.61, y + S * 0.30, S * 0.18, h - S * 0.30);
+    c.fillStyle = ACENTO; c.fillRect(x + S * 0.64, y + S * 0.50, S * 0.025, S * 0.06);
+  };
+
   function grafico(c, r, x, y, w, h, U) {
     var dibujo = GRAFICOS[(r.portada || {}).grafico];
     if (!dibujo) return;

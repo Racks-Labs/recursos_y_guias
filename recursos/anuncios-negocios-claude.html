@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+
+<title>Anuncios animados con Claude para vender a negocios de tu zona · Recursos Racks Academy</title>
+<meta name="description" content="Le pasas a Claude el texto, el logo y una canción, y te monta el anuncio. Con los prompts para copiar, el truco para cambiar una fecha en un minuto y el mensaje para ofrecérselo a un negocio.">
+<meta property="og:title" content="Anuncios animados con Claude para vender a negocios de tu zona">
+<meta property="og:description" content="Le pasas a Claude el texto, el logo y una canción, y te monta el anuncio. Con los prompts para copiar, el truco para cambiar una fecha en un minuto y el mensaje para ofrecérselo a un negocio.">
+<meta property="og:type" content="article">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/racks.css">
+<script>/* fija el modo antes del primer pintado */(function(){var h=document.documentElement,s=location.search;if(s.indexOf('embed=1')>-1)h.classList.add('is-embed');if(window.self!==window.top)h.classList.add('is-framed');if(s.indexOf('bg=transparent')>-1)h.classList.add('is-transparent');})();</script>
+<script defer src="../assets/racks.js"></script>
+</head>
+
+<body data-resource-id="anuncios-negocios-claude">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="watermark-r" aria-hidden="true">R</div>
+
+<header class="topbar" data-embed-hide>
+  <span class="topbar-mark" aria-hidden="true">R</span>
+  <span class="topbar-name">Racks Academy</span>
+  <span class="topbar-sep" aria-hidden="true">/</span>
+  <span class="topbar-here">Anuncios animados con Claude</span>
+</header>
+
+<main class="shell" id="contenido">
+<div class="wrap">
+
+<header class="masthead">
+<p class="eyebrow">Guía · Anuncios con IA</p>
+<h1>Anuncios animados<br>sin <em>programas de edición</em>.</h1>
+<p class="standfirst">Le pasas a Claude el texto, el logo y una canción, y te monta el anuncio. Aquí tienes los prompts para copiar y cómo ofrecérselo a los negocios de tu zona.</p>
+<nav class="toc"><p>Recorrido</p><ol>
+<li><a href="#ejemplo">El resultado</a></li>
+<li><a href="#antes">Antes de empezar</a></li>
+<li><a href="#paso-1">Paso 1</a> · La carpeta del negocio</li>
+<li><a href="#paso-2">Paso 2</a> · El texto</li>
+<li><a href="#paso-3">Paso 3</a> · El anuncio</li>
+<li><a href="#paso-4">Paso 4</a> · Cambiar una fecha o un precio</li>
+<li><a href="#vender">Paso 5</a> · Véndeselo a un negocio</li>
+<li><a href="#fallos">Si algo falla</a></li>
+</ol></nav>
+</header>
+
+<section id="ejemplo">
+<p class="phase">El resultado</p>
+<h2>Esto es lo que vas a montar</h2>
+<hr class="rule">
+<p>Este es el anuncio que sale en el reel. Dura 28 segundos y está montado entero con código: no se ha abierto ningún programa de edición.</p>
+<figure class="figure">
+<video src="../assets/video/anuncio-claude-demo.mp4" poster="../assets/video/anuncio-claude-demo.jpg" controls playsinline preload="none" width="1280" height="720" style="display:block;width:100%;height:auto;border:1px solid var(--border)"></video>
+<figcaption>El anuncio del reel · súbele el volumen</figcaption>
+</figure>
+<div class="note"><span class="note-title">No sale perfecto a la primera</span><p>Este ejemplo lleva varias rondas de cambios. Empieza por uno de 15 segundos con tres o cuatro frases y complícalo cuando te salga.</p></div>
+</section>
+
+<section id="antes">
+<p class="phase">Antes de empezar</p>
+<h2>Lo que necesitas</h2>
+<hr class="rule">
+<dl>
+<div class="field"><dt>Claude Code</dt><dd>El Claude que trabaja dentro de tu ordenador. Va incluido en los planes de pago. Lo más cómodo es la <a href="https://code.claude.com/docs/en/desktop-quickstart">aplicación de escritorio</a>.</dd></div>
+<div class="field"><dt>El logo</dt><dd>En SVG si puede ser. Si no, un PNG grande y sin fondo.</dd></div>
+<div class="field"><dt>Una canción</dt><dd>En MP3 o WAV y con licencia para anuncios.</dd></div>
+<div class="field"><dt>Voz (opcional)</dt><dd>Un audio tuyo leyendo el texto. Con el móvil vale, en una habitación sin eco.</dd></div>
+</dl>
+<div class="warn"><span class="warn-title">Ojo con la música</span><p>Una canción conocida no se puede usar en el anuncio de un negocio sin permiso. Busca una con licencia comercial y guarda el justificante.</p></div>
+<p>El vídeo lo genera <strong>Remotion</strong>, una herramienta que convierte código en vídeo. Claude la instala y la maneja por ti.</p>
+<div class="note"><span class="note-title">¿Cuánto cuesta Remotion?</span><p>Es gratis para particulares y para empresas de hasta 3 empleados, también si cobras por los vídeos. Las empresas más grandes necesitan <a href="https://www.remotion.dev/docs/license">licencia</a>.</p></div>
+</section>
+
+<section id="paso-1">
+<p class="phase">Paso 1 de 5</p>
+<h2>Prepara la carpeta del negocio</h2>
+<hr class="rule">
+<div class="step"><span class="step-num">01</span><h3>Crea una carpeta por cliente</h3><div class="step-body"><p>Usa estos nombres, porque los prompts los dan por hechos.</p><div class="code"><pre>anuncio-peluqueria/
+├── texto.md      <span class="c">lo que dice el anuncio</span>
+├── logo.svg      <span class="c">o logo.png</span>
+├── musica.mp3    <span class="c">la canción</span>
+├── voz.mp3       <span class="c">solo si lleva voz</span>
+└── fotos/        <span class="c">del local o del producto, si las tienes</span></pre></div></div></div>
+<div class="step"><span class="step-num">02</span><h3>Ábrela con Claude Code</h3><div class="step-body"><p>En la aplicación, entra en la pestaña <strong>Code</strong> y elige esa carpeta.</p></div></div>
+<div class="step"><span class="step-num">03</span><h3>Pídele que lo instale todo</h3><div class="step-body"><p>Pega esto y acepta los permisos que te pida para instalar.</p>
+<p class="launch-label">Prompt · preparar el ordenador</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Quiero montar anuncios animados con código desde esta carpeta. Prepáralo tú y explícame cada paso en una frase.
+
+1. Mira si tengo Node.js y FFmpeg. Instala solo lo que falte, desde su fuente oficial, y pídeme permiso antes.
+2. Crea un proyecto de Remotion en una subcarpeta llamada "video". No muevas ni cambies mis archivos.
+3. Exporta una prueba de 3 segundos con mi logo en el centro y guárdala como prueba.mp4.
+4. Ábrela, saca un fotograma y comprueba que el logo se ve nítido y entero.
+
+Si algo falla, enséñame el error y no lo des por bueno.</pre>
+</div>
+</div></div>
+<div class="ok"><span class="ok-title">Ha salido bien si…</span><p>Abres <code>prueba.mp4</code> y ves el logo.</p></div>
+</section>
+
+<section id="paso-2">
+<p class="phase">Paso 2 de 5</p>
+<h2>Escribe el texto</h2>
+<hr class="rule">
+<p>Una idea por línea, porque cada línea será una escena. Para 15 segundos bastan cuatro o cinco líneas cortas.</p>
+<p class="launch-label">Plantilla · texto.md</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre><span class="k">¿Llevas meses con el mismo corte?</span>
+<span class="k">Peluquería Nora abre en el centro.</span>
+<span class="k">Corte y peinado, 25 €.</span>
+<span class="k">Solo hasta el 30 de enero.</span>
+<span class="k">Reserva por WhatsApp.</span></pre>
+</div>
+<p>Son el problema, el negocio, la oferta, la fecha límite y qué tiene que hacer quien lo ve. ¿Te falta el texto? Que te entreviste Claude:</p>
+<p class="launch-label">Prompt · escribir el texto</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Ayúdame a escribir el texto de un anuncio de <span class="k">15 segundos</span> para <span class="k">una peluquería de mi barrio</span>.
+
+Antes de escribir, hazme cinco preguntas, de una en una: qué vende, a quién, cuál es la oferta, hasta cuándo dura y cómo se reserva.
+
+Luego dame tres versiones de cinco líneas: problema, negocio, oferta, fecha límite y llamada a la acción. Máximo ocho palabras por línea, como habla la gente. No inventes precios, fechas ni opiniones de clientes: si falta un dato, pregúntamelo. Guarda la que elija en texto.md.</pre>
+</div>
+</section>
+
+<section id="paso-3">
+<p class="phase">Paso 3 de 5</p>
+<h2>Pide el anuncio</h2>
+<hr class="rule">
+<div class="step"><span class="step-num">01</span><h3>Primero, el plan</h3><div class="step-body"><p>Cambiar un plan escrito cuesta un minuto. Cambiar un vídeo ya montado, bastante más.</p>
+<p class="launch-label">Prompt · planear las escenas</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Vamos a montar un anuncio con texto.md, el logo y musica.mp3.
+
+- Formato: <span class="k">vertical, 1080 x 1920</span>, 30 fps, <span class="k">15 segundos</span>.
+- Estilo: <span class="k">fondo negro, letra blanca grande y el color del logo como único color</span>.
+- Las letras se mueven al ritmo de la música: analiza la canción, saca los golpes y haz que cada palabra importante entre en uno.
+- Si existe voz.mp3, manda la voz: saca cuándo suena cada palabra y que aparezca justo ahí. La música, por debajo.
+
+No montes nada todavía. Crea escenas.json con todo lo que pueda cambiar (textos, precio, fecha, teléfono, colores y duración de cada escena) y enséñame una tabla con qué se ve y cómo se mueve en cada una.</pre>
+</div>
+</div></div>
+<div class="step"><span class="step-num">02</span><h3>Después, el montaje</h3><div class="step-body"><p>Cuando el plan te convenza:</p>
+<p class="launch-label">Prompt · montar el anuncio</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Adelante, monta el anuncio. Todos los textos y datos tienen que leerse de escenas.json: no escribas ninguno dentro del código.
+
+Cada escena tiene que moverse de una forma distinta y tener una sola idea en pantalla. Acaba con el logo y la llamada a la acción quietos al menos dos segundos, para que dé tiempo a leerlos.
+
+Exporta un borrador y revísalo antes de enseñármelo: saca dos fotogramas por segundo y comprueba que no hay textos cortados, encimados ni pegados al borde, y que no hay faltas de ortografía. Arregla lo que veas y guárdalo como borrador.mp4.</pre>
+</div>
+</div></div>
+<div class="step"><span class="step-num">03</span><h3>Corrige por segundos</h3><div class="step-body"><p>Di el segundo, qué pasa y qué quieres. «No me gusta» no le sirve.</p>
+<p class="launch-label">Ejemplo · pedir cambios</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>En el segundo <span class="k">4</span>, el precio sale demasiado rápido: que aguante un segundo más.
+En el segundo <span class="k">9</span>, el logo está muy pequeño: hazlo el doble de grande.
+Lo demás, déjalo igual.</pre>
+</div>
+</div></div>
+<div class="step"><span class="step-num">04</span><h3>¿Quieres un estilo concreto?</h3><div class="step-body"><p>Mete en la carpeta un vídeo que te guste y que imite el ritmo, no el contenido.</p>
+<p class="launch-label">Prompt · copiar un ritmo</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Mira referencia.mp4 fotograma a fotograma. Descríbeme los colores, la letra, cada cuánto cambia de plano y cómo entran y salen los textos. Con eso, propón un estilo para mi anuncio que tenga el mismo ritmo, sin usar sus imágenes, su logo ni su música.</pre>
+</div>
+</div></div>
+</section>
+
+<section id="paso-4">
+<p class="phase">Paso 4 de 5</p>
+<h2>Cambia una fecha sin rehacer nada</h2>
+<hr class="rule">
+<p>Aquí está la ventaja frente a un programa de edición. Como los datos están en <code>escenas.json</code>, cambias uno y el anuncio se vuelve a montar.</p>
+<div class="code"><pre>{
+  "oferta": "Corte y peinado",
+  "precio": "25 €",
+  "fecha": <span class="k">"30 de enero"</span>,
+  "contacto": "Reserva por WhatsApp"
+}</pre></div>
+<p class="launch-label">Prompt · cambiar un dato</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Cambia la fecha a <span class="k">14 de febrero</span> en escenas.json y vuelve a exportar. No toques nada más. Comprueba que la fecha nueva cabe, que no queda la antigua en ninguna escena y guárdalo como final_<span class="k">febrero</span>.mp4.</pre>
+</div>
+<div class="caution"><span class="caution-title">Si el anuncio lleva voz</span><p>La voz no cambia sola. Si dices la fecha en el audio, tendrás que grabar esa frase otra vez. Truco: di «solo este mes» y deja la fecha exacta para la pantalla.</p></div>
+<p>Con el mismo sistema sacas el resto de formatos:</p>
+<p class="launch-label">Prompt · sacar los formatos</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Exporta este anuncio en vertical (1080 x 1920), cuadrado (1080 x 1080) y horizontal (1920 x 1080). Recoloca los textos en cada uno, no recortes el vertical. En el vertical, deja libres la parte de arriba y la de abajo, donde Instagram pone sus botones. Revisa los tres antes de enseñármelos.</pre>
+</div>
+</section>
+
+<section id="vender">
+<p class="phase">Paso 5 de 5</p>
+<h2>Véndeselo a un negocio de tu zona</h2>
+<hr class="rule">
+<div class="step"><span class="step-num">01</span><h3>Elige negocios con algo que anunciar</h3><div class="step-body"><p>Una apertura, una oferta con fecha o una temporada fuerte: peluquerías, gimnasios, restaurantes, clínicas, academias. Mira si ya publican en Instagram: si lo hacen, el vídeo les sirve desde el primer día.</p></div></div>
+<div class="step"><span class="step-num">02</span><h3>Haz una muestra corta</h3><div class="step-body"><p>Entre 8 y 10 segundos con su nombre y una oferta que ya tengan publicada. Enséñasela solo a ellos: no la publiques ni uses su logo en tus redes sin permiso.</p></div></div>
+<div class="step"><span class="step-num">03</span><h3>Mándasela con un mensaje breve</h3><div class="step-body"><p>Por privado o en persona, con el móvil en la mano.</p>
+<p class="launch-label">Plantilla · primer mensaje</p>
+<div class="code code--prose">
+<button class="copy" type="button">Copiar</button>
+<pre>Hola, <span class="k">Nora</span>. Soy <span class="k">tu nombre</span>, de <span class="k">tu barrio</span>.
+
+He visto que tenéis <span class="k">la oferta de corte y peinado</span> y os he montado un anuncio de prueba de 10 segundos. Te lo paso aquí, sin compromiso.
+
+Si te gusta, te hago el definitivo con vuestros textos y vuestra música. Y si cambia el precio o la fecha, os lo actualizo sin empezar de cero.
+
+¿Te lo enseño en persona esta semana?</pre>
+</div>
+</div></div>
+<div class="step"><span class="step-num">04</span><h3>Deja claro qué incluye</h3><div class="step-body"><p>Ponlo por escrito antes de empezar:</p>
+<div class="tablewrap"><table><thead><tr><th>Qué acordar</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Qué entregas</td><td>Un anuncio de 15 segundos en tres formatos.</td></tr>
+<tr><td>Cuántos cambios entran</td><td>Dos rondas. A partir de ahí, se cobra aparte.</td></tr>
+<tr><td>Qué pone el negocio</td><td>Logo, fotos, textos y precios confirmados.</td></tr>
+<tr><td>Qué pasa cada mes</td><td>Una cuota por cambiar ofertas y fechas.</td></tr>
+<tr><td>Quién paga la publicidad</td><td>El negocio, aparte y desde su propia cuenta.</td></tr>
+</tbody></table></div>
+</div></div>
+<div class="note"><span class="note-title">La cuota mensual es lo interesante</span><p>El primer anuncio lleva trabajo. Cambiar la oferta cada mes, mucho menos, y el negocio siempre tiene algo nuevo que publicar.</p></div>
+<div class="warn"><span class="warn-title">No prometas ventas</span><p>Vendes un anuncio bien hecho, no un número de clientes. Y que el negocio te confirme por escrito precios, fechas y condiciones antes de publicarlo.</p></div>
+</section>
+
+<section id="fallos">
+<p class="phase">Si algo falla</p>
+<h2>Los problemas de siempre</h2>
+<hr class="rule">
+<div class="tablewrap"><table><thead><tr><th>Qué pasa</th><th>Qué le dices a Claude</th></tr></thead><tbody>
+<tr><td>El texto va a destiempo</td><td>«Vuelve a medir la música y la voz, y enséñame en qué segundo entra cada palabra».</td></tr>
+<tr><td>El logo sale borroso</td><td>Pide el logo en SVG al negocio. Si no lo tienen, usa el archivo más grande que haya.</td></tr>
+<tr><td>Las palabras se cortan</td><td>«Revisa fotograma a fotograma y ajusta el tamaño de letra al ancho».</td></tr>
+<tr><td>Parece una presentación</td><td>«Cada escena tiene que moverse distinto. Propón tres ideas por escena y elijo yo».</td></tr>
+<tr><td>La música tapa la voz</td><td>«Baja la música cuando hablo y súbela en los silencios».</td></tr>
+<tr><td>Tarda mucho en exportar</td><td>«Hazme los borradores a la mitad de tamaño y deja la calidad completa para el final».</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>
+Instalación de Claude Code y licencia de Remotion comprobadas en sus páginas oficiales · enero de 2027.<br>
+Los negocios, precios y fechas de los ejemplos son inventados. Los planes y las licencias pueden cambiar: míralos antes de cobrar tu primer anuncio.
+</footer>
+
+</div>
+</main>
+</body>
+</html>
